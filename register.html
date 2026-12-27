@@ -8,9 +8,9 @@
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
@@ -27,10 +27,10 @@ body {
 .container {
   width: 100%;
   max-width: 440px;
+  padding: 32px;
   background: #111827;
   border: 1px solid #293449;
   border-radius: 20px;
-  padding: 35px;
 }
 
 .logo {
@@ -38,12 +38,12 @@ body {
   font-size: 30px;
   font-weight: 900;
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 h1 {
-  font-size: 25px;
   text-align: center;
+  font-size: 25px;
   margin-bottom: 10px;
 }
 
@@ -51,21 +51,22 @@ h1 {
   color: #94a3b8;
   text-align: center;
   font-size: 14px;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
 }
 
 label {
   display: block;
-  margin: 17px 0 8px;
-  font-size: 13px;
+  margin: 16px 0 8px;
   color: #cbd5e1;
+  font-size: 13px;
 }
 
 input {
+  display: block;
   width: 100%;
   padding: 14px;
-  border-radius: 10px;
   border: 1px solid #344155;
+  border-radius: 10px;
   background: #080b12;
   color: white;
   outline: none;
@@ -84,23 +85,28 @@ input:focus {
   padding-right: 55px;
 }
 
-.password-box button {
+.eye-btn {
   position: absolute;
   right: 5px;
   top: 5px;
-  width: 42px;
-  height: 42px;
-  margin: 0;
+  width: 44px;
+  height: 44px;
   padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
   background: transparent;
-  font-size: 19px;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
 }
 
 .submit-btn {
+  display: block;
   width: 100%;
   padding: 15px;
   margin-top: 25px;
-  border: none;
+  border: 0;
   border-radius: 10px;
   background: linear-gradient(90deg, #7c3aed, #6366f1);
   color: white;
@@ -111,11 +117,11 @@ input:focus {
 
 .submit-btn:disabled {
   opacity: .6;
-  cursor: not-allowed;
+  cursor: wait;
 }
 
 #message {
-  margin-top: 18px;
+  margin-top: 17px;
   text-align: center;
   font-size: 14px;
   line-height: 1.6;
@@ -144,73 +150,47 @@ input:focus {
   <form id="registerForm">
 
     <label for="firstName">Ism</label>
-    <input
-      type="text"
-      id="firstName"
-      placeholder="Ismingiz"
-      required
-      minlength="2"
-      maxlength="50"
-    >
+    <input id="firstName" type="text"
+      placeholder="Ismingiz" minlength="2"
+      maxlength="50" required>
 
     <label for="lastName">Familiya</label>
-    <input
-      type="text"
-      id="lastName"
-      placeholder="Familiyangiz"
-      required
-      minlength="2"
-      maxlength="50"
-    >
+    <input id="lastName" type="text"
+      placeholder="Familiyangiz" minlength="2"
+      maxlength="50" required>
 
     <label for="username">Login</label>
-    <input
-      type="text"
-      id="username"
+    <input id="username" type="text"
       placeholder="Masalan: ali_2009"
-      required
-      minlength="3"
-      maxlength="24"
+      minlength="3" maxlength="24"
       pattern="[a-zA-Z0-9_.-]+"
-    >
+      autocomplete="username" required>
 
     <label for="password">Parol</label>
     <div class="password-box">
-      <input
-        type="password"
-        id="password"
+      <input id="password" type="password"
         placeholder="Kamida 8 ta belgi"
-        required
-      >
-      <button
-        type="button"
-        onclick="togglePassword('password', this)"
-        aria-label="Parolni ko‘rsatish"
-      >👁</button>
+        autocomplete="new-password" required>
+      <button class="eye-btn" type="button"
+        onclick="togglePassword('password', this)">👁</button>
     </div>
 
     <label for="confirmPassword">Parolni tasdiqlang</label>
     <div class="password-box">
-      <input
-        type="password"
-        id="confirmPassword"
+      <input id="confirmPassword" type="password"
         placeholder="Parolni qayta kiriting"
-        required
-      >
-      <button
-        type="button"
-        onclick="togglePassword('confirmPassword', this)"
-        aria-label="Parolni ko‘rsatish"
-      >👁</button>
+        autocomplete="new-password" required>
+      <button class="eye-btn" type="button"
+        onclick="togglePassword('confirmPassword', this)">👁</button>
     </div>
 
-    <button type="submit" class="submit-btn" id="submitBtn">
+    <button class="submit-btn" id="submitBtn" type="submit">
       Ro‘yxatdan o‘tish
     </button>
 
   </form>
 
-  <div id="message"></div>
+  <div id="message" role="status"></div>
 
   <a href="index.html" class="back">← Bosh sahifaga qaytish</a>
 
@@ -225,33 +205,42 @@ const SUPABASE_KEY =
 
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
-const button = document.getElementById("submitBtn");
+const submitBtn = document.getElementById("submitBtn");
 
-function togglePassword(id, eyeButton) {
-  const input = document.getElementById(id);
+function togglePassword(id, btn) {
+  const field = document.getElementById(id);
 
-  if (input.type === "password") {
-    input.type = "text";
-    eyeButton.textContent = "🙈";
+  if (field.type === "password") {
+    field.type = "text";
+    btn.textContent = "🙈";
   } else {
-    input.type = "password";
-    eyeButton.textContent = "👁";
+    field.type = "password";
+    btn.textContent = "👁";
   }
 }
 
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const firstName = document.getElementById("firstName").value.trim();
-  const lastName = document.getElementById("lastName").value.trim();
-  const username = document.getElementById("username").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+  const firstName =
+    document.getElementById("firstName").value.trim();
+
+  const lastName =
+    document.getElementById("lastName").value.trim();
+
+  const username =
+    document.getElementById("username").value.trim().toLowerCase();
+
+  const password =
+    document.getElementById("password").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
 
   message.style.color = "#f87171";
 
   if (password !== confirmPassword) {
-    message.textContent = "Parollar bir-biriga mos kelmaydi.";
+    message.textContent = "Parollar mos kelmaydi.";
     return;
   }
 
@@ -263,13 +252,13 @@ form.addEventListener("submit", async function(event) {
     !/[^A-Za-z0-9]/.test(password)
   ) {
     message.textContent =
-      "Parolda katta-kichik harf, raqam va maxsus belgi bo‘lishi kerak.";
+      "Parolda katta harf, kichik harf, raqam va maxsus belgi bo‘lishi kerak.";
     return;
   }
 
-  button.disabled = true;
-  button.textContent = "Tekshirilmoqda...";
-  message.textContent = "Akkaunt yaratilmoqda...";
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Akkaunt yaratilmoqda...";
+  message.textContent = "Iltimos, kuting...";
 
   try {
     const response = await fetch(FUNCTION_URL, {
@@ -279,36 +268,40 @@ form.addEventListener("submit", async function(event) {
         "apikey": SUPABASE_KEY
       },
       body: JSON.stringify({
-        firstName,
-        lastName,
-        username,
-        password
+        firstName: firstName,
+        lastName: lastName,
+        username: username,
+        password: password
       })
     });
 
     const result = await response.json();
 
-    if (!response.ok || !result.success) {
-      throw new Error(result.error || "Ro‘yxatdan o‘tishda xatolik.");
+    if (!response.ok || result.success !== true) {
+      throw new Error(
+        result.error || "Akkaunt yaratilmadi."
+      );
     }
 
     message.style.color = "#4ade80";
     message.textContent =
-      "Akkauntingiz yaratildi! Bosh sahifaga qaytilmoqda...";
+      "Akkaunt yaratildi! Bosh sahifaga qaytilmoqda...";
 
     localStorage.setItem("examlab_registered", "true");
 
     form.reset();
 
-    setTimeout(() => {
+    setTimeout(function() {
       window.location.href = "index.html#subjects";
     }, 1500);
 
   } catch (error) {
     message.style.color = "#f87171";
-    message.textContent = error.message;
-    button.disabled = false;
-    button.textContent = "Ro‘yxatdan o‘tish";
+    message.textContent =
+      error.message || "Server bilan bog‘lanib bo‘lmadi.";
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Ro‘yxatdan o‘tish";
   }
 });
 </script>
