@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ro‘yxatdan o‘tish | ExamLab</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .register-box {
+      width: 100%;
+      max-width: 430px;
+      padding: 32px;
+      background: #111827;
+      border: 1px solid #293244;
+      border-radius: 18px;
+    }
+    .register-box h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .register-box p {
+      text-align: center;
+      color: #9ca3af;
+      margin-bottom: 25px;
+    }
+    .register-box input {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0 15px;
+      border-radius: 9px;
+      border: 1px solid #374151;
+      background: #080b12;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+    .register-box input:focus {
+      border-color: #8b5cf6;
+    }
+    .register-box label {
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+    .register-box button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 9px;
+      background: #8b5cf6;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .rules {
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.8;
+      margin-top: 5px;
+    }
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #a78bfa;
+      text-decoration: none;
+    }
+    #message {
+      margin-top: 15px;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-box">
+    <h1>ExamLab</h1>
+    <p>Yangi hisob yarating</p>
+
+    <form id="registerForm">
+      <label>Ismingiz</label>
+      <input type="text" id="firstName" placeholder="Ismingiz" required>
+
+      <label>Familiyangiz</label>
+      <input type="text" id="lastName" placeholder="Familiyangiz" required>
+
+      <label>Login</label>
+      <input type="text" id="login" placeholder="Yangi login yarating"
+             minlength="3" required>
+
+      <label>Parol</label>
+      <input type="password" id="password"
+             placeholder="Parol yarating" required>
+
+      <label>Parolni takrorlang</label>
+      <input type="password" id="confirmPassword"
+             placeholder="Parolni qayta kiriting" required>
+
+      <div class="rules">
+        Parol talablari:
+        <br>• Kamida 8 ta belgi
+        <br>• Katta va kichik harf
+        <br>• Kamida bitta raqam
+        <br>• Kamida bitta maxsus belgi (!@#$%)
+      </div>
+
+      <button type="submit">Hisob yaratish</button>
+      <div id="message"></div>
+    </form>
+
+    <a class="back" href="index.html">← Bosh sahifaga qaytish</a>
+  </div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const login = document.getElementById("login").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      const validPassword =
+        password.length >= 8 &&
+        /[A-Z]/.test(password) &&
+        /[a-z]/.test(password) &&
+        /[0-9]/.test(password) &&
+        /[^A-Za-z0-9]/.test(password);
+
+      if (!firstName || !lastName || login.length < 3) {
+        message.style.color = "#f87171";
+        message.textContent = "Barcha maydonlarni to‘g‘ri to‘ldiring.";
+        return;
+      }
+
+      if (!validPassword) {
+        message.style.color = "#f87171";
+        message.textContent = "Parol barcha xavfsizlik talablariga javob bermaydi.";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        message.style.color = "#f87171";
+        message.textContent = "Parollar bir xil emas.";
+        return;
+      }
+
+      message.style.color = "#fbbf24";
+      message.textContent =
+        "Ro‘yxatdan o‘tish tizimining server qismi hali ulanmagan. Keyingi bosqichda ulaymiz.";
+    });
+  </script>
+
+</body>
+</html>
