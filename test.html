@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ExamLab — Kimyo testi</title>
 <link rel="stylesheet" href="style.css">
+
 <style>
 .test-header {
   display:flex;
@@ -75,10 +76,6 @@
   border-color:#8b5cf6;
   background:#292044;
 }
-.option:disabled {
-  cursor:default;
-  opacity:1;
-}
 .controls {
   display:flex;
   justify-content:space-between;
@@ -113,6 +110,12 @@
   color:#a78bfa;
   margin:15px;
 }
+.xp-earned {
+  color:#c4a8ff;
+  font-size:22px;
+  font-weight:800;
+  margin:18px 0;
+}
 .review {
   margin-top:25px;
   text-align:left;
@@ -125,24 +128,29 @@
 .correct {color:#4ade80;}
 .wrong {color:#f87171;}
 .hidden {display:none;}
+
 @media(max-width:600px) {
   .test-container {padding:16px; margin:25px auto;}
   .question {font-size:18px;}
   .test-header {padding:18px 5%;}
+  .controls {flex-wrap:wrap;}
 }
 </style>
 </head>
+
 <body>
 
 <header class="test-header">
   <div class="logo">Exam<span>Lab</span></div>
-  <a href="index.html" style="color:#a78bfa;text-decoration:none">
-    ← Bosh sahifa
+  <a href="cabinet.html" style="color:#a78bfa;text-decoration:none">
+    ← Kabinet
   </a>
 </header>
 
 <main class="test-container">
+
   <div id="testArea">
+
     <div class="test-info">
       <span id="counter">Savol 1 / 10</span>
       <span class="timer" id="timer">30:00</span>
@@ -165,12 +173,15 @@
         Testni yakunlash
       </button>
     </div>
+
   </div>
 
   <div id="result" class="result hidden"></div>
+
 </main>
 
 <script>
+
 const questions = [
   {
     q:"2 mol kislorodning massasi qancha?",
@@ -232,19 +243,26 @@ let ended = false;
 const $ = id => document.getElementById(id);
 
 function render() {
+
   const q = questions[current];
+
   $("counter").textContent =
     `Savol ${current+1} / ${questions.length}`;
+
   $("number").textContent = `${current+1}-SAVOL`;
   $("question").textContent = q.q;
+
   $("progress").style.width =
     `${((current+1)/questions.length)*100}%`;
 
   $("options").innerHTML = "";
 
   q.a.forEach((answer, index) => {
+
     const button = document.createElement("button");
+
     button.className = "option";
+
     button.textContent =
       `${String.fromCharCode(65+index)}) ${answer}`;
 
@@ -253,67 +271,152 @@ function render() {
     }
 
     button.onclick = () => {
+
       if (ended) return;
+
       answers[current] = index;
       render();
+
     };
 
     $("options").appendChild(button);
+
   });
 
   $("previous").disabled = current === 0;
+
   $("next").classList.toggle(
     "hidden", current === questions.length-1
   );
+
   $("finish").classList.toggle(
     "hidden", current !== questions.length-1
   );
+
 }
 
 function move(direction) {
+
   if (ended) return;
+
   current += direction;
   render();
+
 }
 
 function finishTest() {
+
   if (ended) return;
+
   ended = true;
   clearInterval(clock);
 
   const score = questions.reduce(
-    (sum, q, i) => sum + (answers[i] === q.c ? 1 : 0), 0
+    (sum, q, i) =>
+      sum + (answers[i] === q.c ? 1 : 0), 0
   );
 
-  const percent = Math.round(score / questions.length * 100);
+  const percent = Math.round(
+    score / questions.length * 100
+  );
+
+  // XP hisoblash
+  const earnedXP = score * 10 + 10;
+
+  const currentXP =
+    Number(localStorage.getItem("examlab_xp")) || 0;
+
+  const newXP = currentXP + earnedXP;
+
+  localStorage.setItem("examlab_xp", newXP);
+
+  // Testlar sonini hisoblash
+  const completedTests =
+    Number(localStorage.getItem("examlab_tests")) || 0;
+
+  localStorage.setItem(
+    "examlab_tests",
+    completedTests + 1
+  );
 
   $("testArea").classList.add("hidden");
   $("result").classList.remove("hidden");
 
   $("result").innerHTML = `
+
     <h2>Test yakunlandi!</h2>
-    <div class="result-score">${score}/${questions.length}</div>
-    <p>Natijangiz: <strong>${percent}%</strong></p>
-    <div class="review">
-      <h3>Javoblar tahlili</h3>
-      ${questions.map((q,i) => `
-        <div class="review-item">
-          <strong>${i+1}. ${q.q}</strong><br>
-          Sizning javobingiz:
-          <span class="${answers[i]===q.c?'correct':'wrong'}">
-            ${answers[i]===null?'Javob berilmagan':q.a[answers[i]]}
-          </span><br>
-          To‘g‘ri javob:
-          <span class="correct">${q.a[q.c]}</span>
-        </div>
-      `).join("")}
+
+    <div class="result-score">
+      ${score}/${questions.length}
     </div>
+
+    <p>
+      Natijangiz:
+      <strong>${percent}%</strong>
+    </p>
+
+    <div class="xp-earned">
+      +${earnedXP} XP
+    </div>
+
+    <p style="color:#aab3c2">
+      Jami XP: ${newXP}
+    </p>
+
+    <div class="review">
+
+      <h3>Javoblar tahlili</h3>
+
+      ${questions.map((q,i) => `
+
+        <div class="review-item">
+
+          <strong>${i+1}. ${q.q}</strong><br>
+
+          Sizning javobingiz:
+
+          <span class="${
+            answers[i]===q.c?'correct':'wrong'
+          }">
+
+            ${
+              answers[i]===null
+              ? 'Javob berilmagan'
+              : q.a[answers[i]]
+            }
+
+          </span>
+
+          <br>
+
+          To‘g‘ri javob:
+
+          <span class="correct">
+            ${q.a[q.c]}
+          </span>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
     <br>
-    <button onclick="location.reload()">Qayta ishlash</button>
+
+    <button onclick="location.reload()">
+      Qayta ishlash
+    </button>
+
+    <button onclick="location.href='cabinet.html'">
+      Kabinetga qaytish
+    </button>
+
   `;
+
 }
 
 function updateTimer() {
+
   const minutes = Math.floor(remaining / 60);
   const seconds = remaining % 60;
 
@@ -326,11 +429,14 @@ function updateTimer() {
   }
 
   remaining--;
+
 }
 
 render();
 updateTimer();
+
 const clock = setInterval(updateTimer, 1000);
+
 </script>
 
 </body>
