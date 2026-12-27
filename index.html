@@ -2,277 +2,144 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ExamLab — Bilimingizni yangi bosqichga olib chiqing</title>
-  <meta name="description" content="ExamLab — barcha fanlardan imtihonlarga tayyorlanish platformasi.">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamLab — Bilimingizni yangi bosqichga olib chiqing</title>
+<meta name="description" content="ExamLab — barcha fanlardan imtihonlarga tayyorlanish platformasi.">
 
-    html { scroll-behavior: smooth; }
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#080b12;
+  color:#f8fafc;
+  font-family:Inter,Arial,sans-serif;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,90%);margin:auto}
 
-    body {
-      background: #080b12;
-      color: #f8fafc;
-      font-family: Inter, Arial, sans-serif;
-      line-height: 1.6;
-    }
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(8,11,18,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #20283a;
+}
+.navbar{
+  min-height:76px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-size:27px;font-weight:900;
+  color:#a78bfa;letter-spacing:-1px;
+}
+nav{display:flex;align-items:center;gap:28px}
+nav a{color:#cbd5e1;font-size:14px;transition:.2s}
+nav a:hover{color:#a78bfa}
+.right{display:flex;align-items:center;gap:12px}
 
-    a { text-decoration: none; color: inherit; }
+select{
+  background:#151d2b;color:white;
+  border:1px solid #30394d;
+  padding:10px;border-radius:8px;cursor:pointer;
+}
+.btn{
+  display:inline-block;padding:12px 20px;
+  border-radius:9px;font-weight:700;
+  font-size:14px;transition:.2s;text-align:center;
+}
+.primary{background:#8b5cf6;color:white}
+.primary:hover{background:#7c3aed;transform:translateY(-2px)}
+.secondary{border:1px solid #46506a;color:#e2e8f0}
+.secondary:hover{border-color:#a78bfa}
 
-    .container {
-      width: min(1150px, 90%);
-      margin: auto;
-    }
+.hero{
+  min-height:570px;display:flex;align-items:center;
+  background:
+    radial-gradient(ellipse at 75% 40%,#542d9b44,transparent 45%),
+    radial-gradient(ellipse at 15% 90%,#263d7b22,transparent 40%);
+}
+.hero-content{max-width:750px}
+.tag{
+  display:inline-block;color:#c4b5fd;
+  background:#8b5cf622;border:1px solid #8b5cf655;
+  padding:7px 13px;border-radius:30px;
+  font-size:12px;margin-bottom:24px;
+}
+h1{
+  font-size:clamp(38px,6vw,66px);
+  line-height:1.12;letter-spacing:-2px;
+  margin-bottom:22px;
+}
+h1 span{color:#a78bfa}
+.hero p{
+  color:#aab4c5;max-width:580px;
+  font-size:17px;margin-bottom:30px;
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(8,11,18,.94);
-      backdrop-filter: blur(15px);
-      border-bottom: 1px solid #20283a;
-    }
+.section{padding:85px 0}
+.section-title{text-align:center;font-size:34px;margin-bottom:12px}
+.section-desc{text-align:center;color:#94a3b8;margin-bottom:42px}
 
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+.subjects{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.subject{
+  display:block;background:#111827;
+  border:1px solid #273247;border-radius:16px;
+  padding:27px 22px;transition:.25s;
+}
+.subject:hover{
+  transform:translateY(-6px);
+  border-color:#8b5cf6;background:#151d2d;
+}
+.subject-icon{font-size:34px;margin-bottom:18px}
+.subject h3{font-size:19px;margin-bottom:8px}
+.subject p{color:#94a3b8;font-size:13px;margin-bottom:18px}
+.subject-link{color:#a78bfa;font-size:14px;font-weight:700}
 
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      color: #a78bfa;
-      letter-spacing: -1px;
-    }
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.feature{
+  padding:25px;border:1px solid #273247;
+  border-radius:15px;background:#0e1522;
+}
+.feature h3{margin-bottom:10px}
+.feature p{color:#94a3b8;font-size:14px}
 
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
+.cta{
+  text-align:center;padding:55px 25px;
+  background:linear-gradient(120deg,#21153f,#111827);
+  border:1px solid #493276;border-radius:22px;
+}
+.cta h2{font-size:32px;margin-bottom:14px}
+.cta p{color:#b4bfd0;margin-bottom:25px}
 
-    nav a {
-      color: #cbd5e1;
-      font-size: 14px;
-      transition: .2s;
-    }
+footer{
+  border-top:1px solid #20283a;
+  padding:30px 0;color:#8290a5;
+  font-size:13px;text-align:center;margin-top:80px;
+}
 
-    nav a:hover { color: #a78bfa; }
-
-    .right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    select {
-      background: #151d2b;
-      color: white;
-      border: 1px solid #30394d;
-      padding: 10px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: .2s;
-      text-align: center;
-    }
-
-    .primary {
-      background: #8b5cf6;
-      color: white;
-    }
-
-    .primary:hover {
-      background: #7c3aed;
-      transform: translateY(-2px);
-    }
-
-    .secondary {
-      border: 1px solid #46506a;
-      color: #e2e8f0;
-    }
-
-    .secondary:hover { border-color: #a78bfa; }
-
-    .hero {
-      min-height: 570px;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(ellipse at 75% 40%, #542d9b44, transparent 45%),
-        radial-gradient(ellipse at 15% 90%, #263d7b22, transparent 40%);
-    }
-
-    .hero-content { max-width: 750px; }
-
-    .tag {
-      display: inline-block;
-      color: #c4b5fd;
-      background: #8b5cf622;
-      border: 1px solid #8b5cf655;
-      padding: 7px 13px;
-      border-radius: 30px;
-      font-size: 12px;
-      margin-bottom: 24px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 66px);
-      line-height: 1.12;
-      letter-spacing: -2px;
-      margin-bottom: 22px;
-    }
-
-    h1 span { color: #a78bfa; }
-
-    .hero p {
-      color: #aab4c5;
-      max-width: 580px;
-      font-size: 17px;
-      margin-bottom: 30px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .section { padding: 85px 0; }
-
-    .section-title {
-      text-align: center;
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
-
-    .section-desc {
-      text-align: center;
-      color: #94a3b8;
-      margin-bottom: 42px;
-    }
-
-    .subjects {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .subject {
-      background: #111827;
-      border: 1px solid #273247;
-      border-radius: 16px;
-      padding: 27px 22px;
-      transition: .25s;
-    }
-
-    .subject:hover {
-      transform: translateY(-6px);
-      border-color: #8b5cf6;
-      background: #151d2d;
-    }
-
-    .subject-icon {
-      font-size: 34px;
-      margin-bottom: 18px;
-    }
-
-    .subject h3 {
-      font-size: 19px;
-      margin-bottom: 8px;
-    }
-
-    .subject p {
-      color: #94a3b8;
-      font-size: 13px;
-      margin-bottom: 18px;
-    }
-
-    .subject-link {
-      color: #a78bfa;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature {
-      padding: 25px;
-      border: 1px solid #273247;
-      border-radius: 15px;
-      background: #0e1522;
-    }
-
-    .feature h3 { margin-bottom: 10px; }
-
-    .feature p {
-      color: #94a3b8;
-      font-size: 14px;
-    }
-
-    .cta {
-      text-align: center;
-      padding: 55px 25px;
-      background: linear-gradient(120deg, #21153f, #111827);
-      border: 1px solid #493276;
-      border-radius: 22px;
-    }
-
-    .cta h2 {
-      font-size: 32px;
-      margin-bottom: 14px;
-    }
-
-    .cta p {
-      color: #b4bfd0;
-      margin-bottom: 25px;
-    }
-
-    footer {
-      border-top: 1px solid #20283a;
-      padding: 30px 0;
-      color: #8290a5;
-      font-size: 13px;
-      text-align: center;
-      margin-top: 80px;
-    }
-
-    @media(max-width: 850px) {
-      .subjects { grid-template-columns: repeat(2, 1fr); }
-      .features { grid-template-columns: 1fr; }
-      nav { gap: 12px; }
-    }
-
-    @media(max-width: 600px) {
-      .navbar { flex-wrap: wrap; padding: 15px 0; }
-      nav { order: 3; width: 100%; justify-content: center; }
-      .right { margin-left: auto; }
-      .right .btn { padding: 9px 12px; font-size: 12px; }
-      .hero { min-height: 490px; }
-      .section { padding: 60px 0; }
-      .subjects { grid-template-columns: 1fr; }
-      .section-title { font-size: 28px; }
-    }
-  </style>
+@media(max-width:850px){
+  .subjects{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:1fr}
+  nav{gap:12px}
+}
+@media(max-width:600px){
+  .navbar{flex-wrap:wrap;padding:15px 0}
+  nav{order:3;width:100%;justify-content:center}
+  .right{margin-left:auto}
+  .right .btn{padding:9px 12px;font-size:12px}
+  .hero{min-height:490px}
+  .section{padding:60px 0}
+  .subjects{grid-template-columns:1fr}
+  .section-title{font-size:28px}
+}
+</style>
 </head>
 
 <body>
@@ -337,6 +204,8 @@
       </p>
 
       <div class="subjects">
+
+        <!-- KIMYO SAHIFASIGA O'TISH -->
         <a href="chemistry.html" class="subject">
           <div class="subject-icon">🧪</div>
           <h3 data-i="chemistry">Kimyo</h3>
@@ -364,6 +233,7 @@
           <p data-i="englishDesc">Til bilimlaringizni rivojlantiring.</p>
           <span class="subject-link" data-i="soon">Tez orada →</span>
         </a>
+
       </div>
     </div>
   </section>
@@ -407,7 +277,8 @@
 
 <footer>
   <div class="container">
-    © 2026 ExamLab. <span data-i="footer">Barcha huquqlar himoyalangan.</span>
+    © 2026 ExamLab.
+    <span data-i="footer">Barcha huquqlar himoyalangan.</span>
   </div>
 </footer>
 
@@ -434,6 +305,7 @@ const translations = {
     ctaDesc:"ExamLab bilan bilim sari yangi qadam tashlang.",
     footer:"Barcha huquqlar himoyalangan."
   },
+
   ru: {
     home:"Главная", subjects:"Предметы", about:"О нас",
     register:"Регистрация",
@@ -455,6 +327,7 @@ const translations = {
     ctaDesc:"Сделайте новый шаг к знаниям вместе с ExamLab.",
     footer:"Все права защищены."
   },
+
   en: {
     home:"Home", subjects:"Subjects", about:"About us",
     register:"Sign up",
@@ -488,13 +361,17 @@ function setLanguage(language) {
     const key = element.dataset.i;
     if (words[key]) element.textContent = words[key];
   });
+
+  localStorage.setItem("examlab-language", language);
 }
 
 languageSelect.addEventListener("change", event => {
   setLanguage(event.target.value);
 });
 
-setLanguage("uz");
+const savedLanguage = localStorage.getItem("examlab-language") || "uz";
+languageSelect.value = savedLanguage;
+setLanguage(savedLanguage);
 </script>
 
 </body>
