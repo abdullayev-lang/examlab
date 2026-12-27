@@ -4,70 +4,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ExamLab | Ro‘yxatdan o‘tish</title>
+<title>ExamLab — Kirish</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
-.card{width:100%;max-width:430px;background:#111827;border:1px solid #293449;border-radius:20px;padding:30px}
-.logo{text-align:center;color:#a78bfa;font-size:30px;font-weight:bold;margin-bottom:25px}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:grid;place-items:center;
+ background:#080b12;color:white;font-family:Arial,sans-serif
+}
+.card{
+ width:100%;max-width:440px;padding:30px;
+ background:#111827;border:1px solid #293449;border-radius:20px
+}
+.logo{text-align:center;color:#a78bfa;font-size:30px;font-weight:bold;margin-bottom:24px}
 h2{text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:#94a3b8;margin-bottom:25px}
-label{display:block;margin:15px 0 7px;color:#cbd5e1;font-size:14px}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #344155;background:#080b12;color:white;font-size:15px}
+.subtitle{text-align:center;color:#94a3b8;margin-bottom:24px}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tab{
+ flex:1;padding:12px;border:1px solid #344155;border-radius:9px;
+ background:#080b12;color:#cbd5e1;cursor:pointer
+}
+.tab.active{background:#6d28d9;color:white;border-color:#8b5cf6}
+label{display:block;margin:14px 0 7px;color:#cbd5e1;font-size:14px}
+input{
+ width:100%;padding:13px;border-radius:9px;
+ border:1px solid #344155;background:#080b12;color:white;font-size:15px
+}
+input:focus{outline:none;border-color:#8b5cf6}
 .password{position:relative}
-.password input{padding-right:55px}
-.eye{position:absolute;right:5px;top:5px;height:40px;width:42px;background:transparent;border:0;color:white;cursor:pointer}
-.submit{width:100%;padding:15px;margin-top:24px;border:0;border-radius:9px;background:#7c3aed;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+.password input{padding-right:52px}
+.eye{
+ position:absolute;right:5px;top:5px;width:42px;height:40px;
+ border:0;background:transparent;color:white;cursor:pointer
+}
+.submit{
+ width:100%;padding:15px;margin-top:24px;border:0;
+ border-radius:9px;background:linear-gradient(90deg,#7c3aed,#6366f1);
+ color:white;font-size:16px;font-weight:bold;cursor:pointer
+}
+.submit:disabled{opacity:.6;cursor:wait}
 #message{text-align:center;margin-top:16px;font-size:14px;line-height:1.5}
 .back{display:block;text-align:center;color:#a78bfa;margin-top:20px;text-decoration:none}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <div class="card">
-<div class="logo">ExamLab.</div>
-<h2>Hisob yaratish</h2>
-<p class="sub">Platformaga xush kelibsiz!</p>
+ <div class="logo">ExamLab.</div>
+ <h2>Shaxsiy hisob</h2>
+ <p class="subtitle">Bilim sari yangi qadam!</p>
 
-<form id="registerForm">
-<label>Ism</label>
-<input id="firstName" required minlength="2" maxlength="50" placeholder="Ismingiz">
+ <div class="tabs">
+  <button class="tab active" id="loginTab" type="button">Kirish</button>
+  <button class="tab" id="registerTab" type="button">Ro‘yxatdan o‘tish</button>
+ </div>
 
-<label>Familiya</label>
-<input id="lastName" required minlength="2" maxlength="50" placeholder="Familiyangiz">
+ <form id="loginForm">
+  <label>Login</label>
+  <input id="loginUsername" required autocomplete="username" placeholder="Loginingiz">
 
-<label>Login</label>
-<input id="username" required minlength="3" maxlength="24" placeholder="Login">
+  <label>Parol</label>
+  <div class="password">
+   <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Parolingiz">
+   <button class="eye" type="button" onclick="toggle('loginPassword',this)">👁</button>
+  </div>
 
-<label>Parol</label>
-<div class="password">
-<input id="password" type="password" required placeholder="Kamida 8 ta belgi">
-<button class="eye" type="button" onclick="toggle('password',this)">👁</button>
-</div>
+  <button class="submit" id="loginBtn" type="submit">Kirish</button>
+ </form>
 
-<label>Parolni tasdiqlang</label>
-<div class="password">
-<input id="confirmPassword" type="password" required placeholder="Parolni qayta kiriting">
-<button class="eye" type="button" onclick="toggle('confirmPassword',this)">👁</button>
-</div>
+ <form id="registerForm" class="hidden">
+  <label>Ism</label>
+  <input id="firstName" required minlength="2" maxlength="50" placeholder="Ismingiz">
 
-<button class="submit" id="submitBtn">Ro‘yxatdan o‘tish</button>
-</form>
+  <label>Familiya</label>
+  <input id="lastName" required minlength="2" maxlength="50" placeholder="Familiyangiz">
 
-<div id="message"></div>
-<a class="back" href="index.html">← Bosh sahifaga qaytish</a>
+  <label>Login</label>
+  <input id="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_.-]+" placeholder="Yangi login">
+
+  <label>Parol</label>
+  <div class="password">
+   <input id="password" type="password" required autocomplete="new-password" placeholder="Kamida 8 ta belgi">
+   <button class="eye" type="button" onclick="toggle('password',this)">👁</button>
+  </div>
+
+  <label>Parolni tasdiqlang</label>
+  <div class="password">
+   <input id="confirmPassword" type="password" required autocomplete="new-password" placeholder="Parolni qayta kiriting">
+   <button class="eye" type="button" onclick="toggle('confirmPassword',this)">👁</button>
+  </div>
+
+  <button class="submit" id="registerBtn" type="submit">Akkaunt yaratish</button>
+ </form>
+
+ <div id="message" role="status"></div>
+ <a class="back" href="index.html">← Bosh sahifaga qaytish</a>
 </div>
 
 <script>
-const FUNCTION_URL="https://prubpncmiejiisyzitzz.supabase.co/functions/v1/register-user";
+const SUPABASE_URL="https://prubpncmiejiisyzitzz.supabase.co";
 const SUPABASE_KEY="sb_publishable_ok7_zJB7jkGSqgrI6oZWHw_irDmsKH0";
+const REGISTER_URL=SUPABASE_URL+"/functions/v1/register-user";
+const LOGIN_URL=SUPABASE_URL+"/auth/v1/token?grant_type=password";
+const EMAIL_SUFFIX="@accounts.examlab.invalid";
 
-function toggle(id,btn){
- const el=document.getElementById(id);
- el.type=el.type==="password"?"text":"password";
- btn.textContent=el.type==="password"?"👁":"🙈";
+const loginForm=document.getElementById("loginForm");
+const registerForm=document.getElementById("registerForm");
+const loginTab=document.getElementById("loginTab");
+const registerTab=document.getElementById("registerTab");
+const message=document.getElementById("message");
+
+function showMessage(text,color="#f87171"){
+ message.style.color=color;
+ message.textContent=text;
 }
 
-document.getElementById("registerForm").addEventListener("submit",async function(e){
+function toggle(id,btn){
+ const field=document.getElementById(id);
+ field.type=field.type==="password"?"text":"password";
+ btn.textContent=field.type==="password"?"👁":"🙈";
+}
+
+function showTab(tab){
+ message.textContent="";
+ const isLogin=tab==="login";
+ loginForm.classList.toggle("hidden",!isLogin);
+ registerForm.classList.toggle("hidden",isLogin);
+ loginTab.classList.toggle("active",isLogin);
+ registerTab.classList.toggle("active",!isLogin);
+}
+
+loginTab.addEventListener("click",()=>showTab("login"));
+registerTab.addEventListener("click",()=>showTab("register"));
+
+function saveSession(data,username){
+ const user=data.user||{};
+ const meta=user.user_metadata||{};
+
+ localStorage.setItem("examlab_registered","true");
+ localStorage.setItem("examlab_access_token",data.access_token);
+ localStorage.setItem("examlab_refresh_token",data.refresh_token);
+ localStorage.setItem("examlab_username",username);
+ localStorage.setItem("examlab_user_id",user.id||"");
+
+ const firstName=meta.first_name||meta.firstName||"";
+ const lastName=meta.last_name||meta.lastName||"";
+
+ if(firstName) localStorage.setItem("examlab_firstName",firstName);
+ if(lastName) localStorage.setItem("examlab_lastName",lastName);
+
+ localStorage.setItem(
+  "examlab_token_expiry",
+  String(Date.now()+(data.expires_in||3600)*1000)
+ );
+}
+
+async function signIn(username,password){
+ const response=await fetch(LOGIN_URL,{
+  method:"POST",
+  headers:{
+   "Content-Type":"application/json",
+   "apikey":SUPABASE_KEY
+  },
+  body:JSON.stringify({
+   email:username.toLowerCase()+EMAIL_SUFFIX,
+   password:password
+  })
+ });
+
+ const data=await response.json();
+
+ if(!response.ok){
+  throw new Error(
+   data.error_description||data.msg||data.message||"Login yoki parol noto‘g‘ri."
+  );
+ }
+
+ if(!data.access_token||!data.refresh_token){
+  throw new Error("Kirish sessiyasi olinmadi.");
+ }
+
+ saveSession(data,username.toLowerCase());
+ return data;
+}
+
+loginForm.addEventListener("submit",async function(e){
+ e.preventDefault();
+
+ const username=document.getElementById("loginUsername").value.trim().toLowerCase();
+ const password=document.getElementById("loginPassword").value;
+ const btn=document.getElementById("loginBtn");
+
+ btn.disabled=true;
+ btn.textContent="Tekshirilmoqda...";
+ showMessage("Akkaunt tekshirilmoqda...","#a78bfa");
+
+ try{
+  await signIn(username,password);
+  showMessage("Muvaffaqiyatli kirildi! Kabinet ochilmoqda...","#4ade80");
+  setTimeout(()=>window.location.replace("cabinet.html"),800);
+ }catch(error){
+  showMessage(error.message);
+  btn.disabled=false;
+  btn.textContent="Kirish";
+ }
+});
+
+registerForm.addEventListener("submit",async function(e){
  e.preventDefault();
 
  const firstName=document.getElementById("firstName").value.trim();
@@ -75,29 +218,35 @@ document.getElementById("registerForm").addEventListener("submit",async function
  const username=document.getElementById("username").value.trim().toLowerCase();
  const password=document.getElementById("password").value;
  const confirmPassword=document.getElementById("confirmPassword").value;
- const message=document.getElementById("message");
- const btn=document.getElementById("submitBtn");
-
- message.style.color="#f87171";
+ const btn=document.getElementById("registerBtn");
 
  if(password!==confirmPassword){
-  message.textContent="Parollar mos kelmaydi.";
+  showMessage("Parollar mos kelmaydi.");
   return;
  }
 
- if(password.length<8||!/[A-Z]/.test(password)||!/[a-z]/.test(password)||!/[0-9]/.test(password)||!/[^A-Za-z0-9]/.test(password)){
-  message.textContent="Parolda katta harf, kichik harf, raqam va maxsus belgi bo‘lishi kerak.";
+ if(
+  password.length<8||
+  !/[A-Z]/.test(password)||
+  !/[a-z]/.test(password)||
+  !/[0-9]/.test(password)||
+  !/[^A-Za-z0-9]/.test(password)
+ ){
+  showMessage("Parolda katta harf, kichik harf, raqam va maxsus belgi bo‘lishi kerak.");
   return;
  }
 
  btn.disabled=true;
- btn.textContent="Kuting...";
- message.textContent="Akkaunt yaratilmoqda...";
+ btn.textContent="Akkaunt yaratilmoqda...";
+ showMessage("Iltimos, kuting...","#a78bfa");
 
  try{
-  const response=await fetch(FUNCTION_URL,{
+  const response=await fetch(REGISTER_URL,{
    method:"POST",
-   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":SUPABASE_KEY
+   },
    body:JSON.stringify({firstName,lastName,username,password})
   });
 
@@ -107,23 +256,28 @@ document.getElementById("registerForm").addEventListener("submit",async function
    throw new Error(result.error||"Akkaunt yaratilmadi.");
   }
 
-  localStorage.setItem("examlab_registered","true");
   localStorage.setItem("examlab_firstName",firstName);
   localStorage.setItem("examlab_lastName",lastName);
-  localStorage.setItem("examlab_username",username);
 
-  message.style.color="#4ade80";
-  message.textContent="Akkaunt yaratildi! Kabinetga o'tilmoqda...";
+  showMessage("Akkaunt yaratildi. Hisobga kiritilmoqda...","#4ade80");
 
-  setTimeout(()=>{
-   window.location.replace("cabinet.html");
-  },1000);
+  try{
+   await signIn(username,password);
+   localStorage.setItem("examlab_firstName",firstName);
+   localStorage.setItem("examlab_lastName",lastName);
+   setTimeout(()=>window.location.replace("cabinet.html"),800);
+  }catch(loginError){
+   showMessage("Akkaunt yaratildi, lekin avtomatik kirish amalga oshmadi. Endi «Kirish» bo‘limidan urinib ko‘ring.","#fbbf24");
+   btn.disabled=false;
+   btn.textContent="Akkaunt yaratish";
+   showTab("login");
+   document.getElementById("loginUsername").value=username;
+  }
 
  }catch(error){
-  message.style.color="#f87171";
-  message.textContent=error.message;
+  showMessage(error.message);
   btn.disabled=false;
-  btn.textContent="Ro‘yxatdan o‘tish";
+  btn.textContent="Akkaunt yaratish";
  }
 });
 </script>
