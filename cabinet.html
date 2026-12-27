@@ -5,592 +5,369 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ExamLab — Shaxsiy kabinet</title>
-
 <style>
-:root{
- --bg:#080b12;
- --panel:#111827;
- --panel2:#151e30;
- --border:#263248;
- --purple:#8b5cf6;
- --purple2:#6d28d9;
- --text:#f8fafc;
- --muted:#94a3b8;
- --green:#4ade80;
-}
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
+  background:#080c15;color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
-button{font-family:inherit}
-.layout{display:flex;min-height:100vh}
-.sidebar{
- width:245px;flex-shrink:0;padding:25px 17px;
- background:#0d1320;border-right:1px solid var(--border);
- display:flex;flex-direction:column;gap:25px;
+header{
+  padding:22px 7%;
+  border-bottom:1px solid #202a3a;
+  display:flex;justify-content:space-between;
+  align-items:center;
 }
-.logo{font-size:27px;font-weight:900;color:#a78bfa;padding:5px 12px}
-.logo span{color:white}
-.nav-title{font-size:11px;color:#64748b;margin:0 12px 10px;text-transform:uppercase;letter-spacing:1.5px}
-.nav a,.nav button{
- display:flex;align-items:center;gap:12px;width:100%;
- padding:13px 14px;margin:4px 0;border:0;border-radius:10px;
- background:transparent;color:#aebbd0;text-decoration:none;
- font-size:14px;cursor:pointer;text-align:left;
-}
-.nav a.active,.nav a:hover,.nav button:hover{
- background:#211a3c;color:white;
-}
-.nav a.active{border-left:3px solid #a78bfa}
-.sidebar-bottom{margin-top:auto}
-.main{flex:1;min-width:0;padding:30px 4%;max-width:1500px;margin:0 auto;width:100%}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-.topbar h1{font-size:25px;margin:0}
-.topbar p{color:var(--muted);font-size:13px;margin:7px 0 0}
-.top-actions{display:flex;gap:10px;align-items:center}
-.icon-btn{
- border:1px solid var(--border);background:var(--panel);
- color:white;border-radius:10px;padding:11px 14px;cursor:pointer
-}
-.profile-mini{display:flex;align-items:center;gap:10px}
-.mini-avatar{
- width:39px;height:39px;border-radius:50%;object-fit:cover;
- background:#292044;border:1px solid #7651cb;
- display:grid;place-items:center;font-size:18px;overflow:hidden
-}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#a78bfa}
+header a{color:#bda5ff;text-decoration:none}
+.container{max-width:1150px;margin:35px auto;padding:20px}
 .welcome{
- padding:27px;border-radius:18px;
- background:linear-gradient(115deg,#25134c,#17223d 60%,#111827);
- border:1px solid #493477;position:relative;overflow:hidden;
- margin-bottom:22px;
+  background:linear-gradient(120deg,#21183c,#111b30);
+  border:1px solid #45346d;
+  border-radius:20px;padding:30px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:20px;flex-wrap:wrap;
 }
-.welcome:after{
- content:"";position:absolute;width:220px;height:220px;border-radius:50%;
- background:#8b5cf6;opacity:.12;filter:blur(50px);right:5%;top:-100px
+.welcome h1{font-size:30px;margin-bottom:10px}
+.muted{color:#aab3c2}
+.avatar{
+  width:85px;height:85px;border-radius:50%;
+  object-fit:cover;background:#30234c;
+  border:3px solid #a78bfa;
 }
-.welcome h2{font-size:25px;margin:0 0 9px;position:relative;z-index:1}
-.welcome p{color:#c4b5fd;margin:0;font-size:14px;position:relative;z-index:1}
-.welcome-tag{display:inline-block;margin-top:18px;background:#ffffff16;border:1px solid #ffffff22;border-radius:30px;padding:8px 13px;font-size:12px;position:relative;z-index:1}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
-.stat,.panel,.subject{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:19px;
+.card{
+  background:#111722;border:1px solid #273348;
+  border-radius:17px;padding:22px;
 }
-.stat-icon{font-size:22px;margin-bottom:13px}
-.stat-label{color:var(--muted);font-size:12px}
-.stat-value{font-size:27px;font-weight:800;margin-top:7px}
-.stat-note{font-size:11px;color:#a78bfa;margin-top:6px}
-.section-title{font-size:18px;margin:28px 0 14px}
-.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:17px}
-.panel h3{font-size:16px;margin:0 0 18px}
-.xp-line{height:10px;border-radius:20px;background:#293449;overflow:hidden;margin:14px 0 9px}
-.xp-fill{height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#c084fc);border-radius:20px;transition:width .5s}
-.xp-info{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.level-row{display:flex;justify-content:space-between;align-items:center}
-.level-badge{background:#34245b;color:#d8b4fe;padding:7px 11px;border-radius:9px;font-size:12px}
+.level-card{margin-top:22px}
+.level-top{
+  display:flex;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin-bottom:18px;
+}
+.level-name{color:#c4a8ff;font-weight:bold}
+.progress{
+  height:13px;background:#273044;
+  border-radius:20px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#7c3aed,#c4a8ff);
+  transition:width .5s;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;margin-top:22px;
+}
+.stat-number{
+  font-size:29px;font-weight:bold;
+  color:#c4a8ff;margin-top:12px;
+}
+.section-title{font-size:22px;margin:30px 0 16px}
+.subjects{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.subject{
+  background:#111722;border:1px solid #303b4d;
+  padding:23px;border-radius:15px;
+  cursor:pointer;transition:.2s;
+}
+.subject:hover{border-color:#a78bfa;transform:translateY(-3px)}
+.subject h3{margin-bottom:10px}
+.subject p{color:#aab3c2;font-size:14px}
+.tasks{display:grid;gap:12px}
 .task{
- display:flex;align-items:center;gap:12px;
- padding:13px 0;border-bottom:1px solid var(--border)
+  padding:16px;background:#111722;
+  border:1px solid #303b4d;border-radius:12px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;
 }
-.task:last-child{border:0}
-.task input{width:18px;height:18px;accent-color:#8b5cf6;cursor:pointer}
-.task-info{flex:1}
-.task-name{font-size:13px}
-.task-reward{font-size:11px;color:#c4b5fd;margin-top:5px}
-.task.done .task-name{text-decoration:line-through;color:#64748b}
-.task-status{font-size:11px;color:var(--green)}
-.subjects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.subject{transition:.2s}
-.subject:hover{border-color:#8b5cf6;transform:translateY(-3px)}
-.subject .emoji{font-size:27px}
-.subject h3{margin:12px 0 7px;font-size:15px}
-.subject p{color:var(--muted);font-size:12px;margin:0 0 15px}
-.subject a{display:block;text-decoration:none;color:#c4b5fd;font-size:13px}
-.coming{opacity:.55}
-.rank-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
-.rank-row:last-child{border:0}
-.rank-num{width:25px;color:#a78bfa;font-weight:bold}
-.rank-avatar{width:33px;height:33px;border-radius:50%;background:#30234e;display:grid;place-items:center}
-.rank-name{flex:1}
-.rank-xp{color:#c4b5fd;font-size:12px}
-.profile-panel{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.avatar-wrap{width:90px;height:90px;border-radius:50%;background:#282044;border:2px solid #8b5cf6;overflow:hidden;display:grid;place-items:center;font-size:32px;flex-shrink:0}
-.avatar-wrap img{width:100%;height:100%;object-fit:cover}
-.profile-details{flex:1;min-width:170px}
-.profile-details h3{margin:0 0 7px}
-.profile-details p{margin:4px 0;color:var(--muted);font-size:13px}
-.upload{
- display:inline-block;margin-top:10px;background:#292044;color:#d8b4fe;
- padding:9px 13px;border-radius:8px;font-size:12px;cursor:pointer
+.task button,.primary{
+  background:#8b5cf6;color:white;
+  border:0;border-radius:9px;
+  padding:11px 16px;cursor:pointer;font-weight:bold;
 }
-.upload input{display:none}
+.task button:disabled{background:#344054;cursor:default}
+#avatarInput{display:none}
+.avatar-button{
+  color:#c4a8ff;cursor:pointer;
+  display:inline-block;margin-top:10px;font-size:13px;
+}
 .logout{
- width:100%;padding:12px;border:1px solid #713b4c;
- color:#fda4af;background:#281521;border-radius:9px;cursor:pointer
+  background:#321d2a;color:#ff9baf;
+  border:1px solid #633047;
+  padding:11px 17px;border-radius:9px;
+  cursor:pointer;
 }
-.footer{text-align:center;color:#64748b;font-size:11px;padding:28px 0}
-#toast{
- position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
- background:#202b40;border:1px solid #465575;color:white;
- padding:12px 18px;border-radius:10px;display:none;z-index:10;
- font-size:13px
+.modal{
+  display:none;position:fixed;inset:0;
+  background:#000b;z-index:10;
+  align-items:center;justify-content:center;
+  padding:20px;
 }
-@media(max-width:950px){
- .grid{grid-template-columns:repeat(2,1fr)}
- .two-col{grid-template-columns:1fr}
+.modal-box{
+  max-width:400px;width:100%;
+  background:#151c2b;border:1px solid #8b5cf6;
+  border-radius:20px;padding:30px;text-align:center;
 }
-@media(max-width:650px){
- .layout{display:block}
- .sidebar{width:100%;padding:12px;display:block;border-right:0;border-bottom:1px solid var(--border)}
- .logo{text-align:center}
- .nav-title,.sidebar-bottom{display:none}
- .nav{display:flex;overflow-x:auto;gap:4px}
- .nav a,.nav button{white-space:nowrap;width:auto;font-size:12px;padding:10px}
- .main{padding:20px 14px}
- .topbar h1{font-size:20px}
- .topbar p{font-size:11px}
- .welcome{padding:21px}
- .welcome h2{font-size:21px}
- .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
- .grid{gap:9px}
- .stat{padding:14px}
- .stat-value{font-size:23px}
+.modal-box h2{color:#c4a8ff;margin-bottom:12px}
+.modal-box button{margin-top:20px}
+@media(max-width:700px){
+  .stats,.subjects{grid-template-columns:1fr}
+  .welcome h1{font-size:24px}
 }
 </style>
 </head>
-
 <body>
-<div class="layout">
 
-<aside class="sidebar">
- <div class="logo">Exam<span>Lab.</span></div>
+<header>
+  <div class="logo">Exam<span>Lab</span></div>
+  <button class="logout" onclick="logout()">Chiqish</button>
+</header>
 
- <div>
-  <div class="nav-title">Asosiy menyu</div>
-  <nav class="nav">
-   <a class="active" href="#home">⌂ Boshqaruv</a>
-   <a href="#subjects">▦ Fanlar</a>
-   <a href="#tasks">✓ Kunlik vazifalar</a>
-   <a href="#ranking">♛ Reyting</a>
-   <a href="#profile">◉ Profilim</a>
-  </nav>
- </div>
+<main class="container">
 
- <div class="sidebar-bottom">
-  <div class="nav-title">Akkaunt</div>
-  <button class="logout" onclick="logout()">↪ Hisobdan chiqish</button>
- </div>
-</aside>
+  <section class="welcome">
+    <div>
+      <p class="muted">SHAXSIY KABINET</p>
+      <h1>Salom, <span id="userName">O‘quvchi</span>!</h1>
+      <p class="muted">Bugun ham bilimlaringni rivojlantir.</p>
+    </div>
+    <div style="text-align:center">
+      <img id="avatar" class="avatar" alt="Avatar">
+      <br>
+      <label class="avatar-button" for="avatarInput">Rasmni o‘zgartirish</label>
+      <input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp">
+    </div>
+  </section>
 
-<main class="main" id="home">
+  <section class="card level-card">
+    <div class="level-top">
+      <div>
+        <p class="muted">SENING DARAJANG</p>
+        <h2 id="level">1-daraja</h2>
+        <p class="level-name" id="levelTitle">Boshlovchi</p>
+      </div>
+      <div style="text-align:right">
+        <p class="muted">JAMI XP</p>
+        <h2 id="xp">0 XP</h2>
+      </div>
+    </div>
+    <div class="progress">
+      <div class="progress-fill" id="levelProgress"></div>
+    </div>
+    <p class="muted" id="progressText" style="margin-top:12px">
+      Keyingi darajaga 100 XP qoldi
+    </p>
+  </section>
 
- <header class="topbar">
-  <div>
-   <h1>Shaxsiy kabinet</h1>
-   <p>Bilimingni rivojlantir. Maqsadingga yaqinlash.</p>
-  </div>
-  <div class="top-actions">
-   <div class="profile-mini">
-    <div class="mini-avatar" id="miniAvatar">👤</div>
-    <button class="icon-btn" onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})">Profil</button>
-   </div>
-  </div>
- </header>
+  <section class="stats">
+    <div class="card">
+      <p class="muted">Yig‘ilgan XP</p>
+      <div class="stat-number" id="statXP">0</div>
+    </div>
+    <div class="card">
+      <p class="muted">Ishlangan testlar</p>
+      <div class="stat-number" id="statTests">0</div>
+    </div>
+    <div class="card">
+      <p class="muted">Joriy daraja</p>
+      <div class="stat-number" id="statLevel">1</div>
+    </div>
+  </section>
 
- <section class="welcome">
-  <h2>Xush kelibsan, <span id="welcomeName">O‘quvchi</span>! 👋</h2>
-  <p>Bugun ham yangi bilimlar sari qadam tashla.</p>
-  <div class="welcome-tag">✦ ExamLab Premium Learning Experience</div>
- </section>
+  <h2 class="section-title">Fanlar</h2>
+  <section class="subjects">
+    <div class="subject" onclick="location.href='chemistry.html'">
+      <h3>🧪 Kimyo</h3>
+      <p>Milliy sertifikat va mavzulashtirilgan testlar</p>
+    </div>
+    <div class="subject" onclick="comingSoon()">
+      <h3>🧬 Biologiya</h3>
+      <p>Tez orada</p>
+    </div>
+    <div class="subject" onclick="comingSoon()">
+      <h3>📐 Matematika</h3>
+      <p>Tez orada</p>
+    </div>
+  </section>
 
- <section class="grid">
-  <div class="stat">
-   <div class="stat-icon">⚡</div>
-   <div class="stat-label">Jami XP</div>
-   <div class="stat-value" id="xpValue">0</div>
-   <div class="stat-note">Bilim uchun to‘plangan ball</div>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">🏆</div>
-   <div class="stat-label">Daraja</div>
-   <div class="stat-value" id="levelValue">1</div>
-   <div class="stat-note" id="levelName">Boshlovchi</div>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">📝</div>
-   <div class="stat-label">Ishlangan testlar</div>
-   <div class="stat-value" id="testsValue">0</div>
-   <div class="stat-note">Testlar yakunlanganda yangilanadi</div>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">🎯</div>
-   <div class="stat-label">Bajarilgan vazifalar</div>
-   <div class="stat-value" id="tasksValue">0</div>
-   <div class="stat-note">Kunlik maqsadlar</div>
-  </div>
- </section>
+  <h2 class="section-title">Kunlik vazifalar</h2>
+  <section class="tasks">
+    <div class="task">
+      <div>
+        <strong>Birinchi vazifa</strong>
+        <p class="muted">Bir marta test ishlash — 10 XP</p>
+      </div>
+      <button id="task1" onclick="completeTask(1,10)">Bajarish</button>
+    </div>
+    <div class="task">
+      <div>
+        <strong>Faol o‘quvchi</strong>
+        <p class="muted">Yana bir test ishlash — 20 XP</p>
+      </div>
+      <button id="task2" onclick="completeTask(2,20)">Bajarish</button>
+    </div>
+  </section>
 
- <h2 class="section-title">Rivojlanish markazi</h2>
- <section class="two-col">
-
-  <div class="panel">
-   <div class="level-row">
-    <h3>⚡ XP va darajalar</h3>
-    <span class="level-badge" id="levelBadge">LEVEL 1</span>
-   </div>
-   <div style="font-size:13px;color:#cbd5e1">Keyingi darajaga yetish uchun harakat qil!</div>
-   <div class="xp-line"><div class="xp-fill" id="xpFill"></div></div>
-   <div class="xp-info">
-    <span id="xpCurrent">0 XP</span>
-    <span id="xpNext">100 XP</span>
-   </div>
-   <p style="color:#94a3b8;font-size:12px;margin-top:20px">
-    Har bir bajarilgan vazifa senga XP olib keladi.
-   </p>
-  </div>
-
-  <div class="panel" id="tasks">
-   <h3>📅 Kunlik vazifalar</h3>
-   <div id="taskList"></div>
-   <p style="color:#64748b;font-size:11px;margin-top:13px">
-    Vazifalar har kuni yangilanadi.
-   </p>
-  </div>
-
- </section>
-
- <h2 class="section-title" id="subjects">📚 Mening fanlarim</h2>
- <section class="subjects">
-  <div class="subject">
-   <div class="emoji">🧪</div>
-   <h3>Kimyo</h3>
-   <p>Milliy sertifikat va mavzulashtirilgan testlar</p>
-   <a href="chemistry.html">O‘rganishni boshlash →</a>
-  </div>
-  <div class="subject coming">
-   <div class="emoji">🧬</div>
-   <h3>Biologiya</h3>
-   <p>Tez orada platformada</p>
-   <a href="javascript:void(0)">Tez orada</a>
-  </div>
-  <div class="subject coming">
-   <div class="emoji">📐</div>
-   <h3>Matematika</h3>
-   <p>Tez orada platformada</p>
-   <a href="javascript:void(0)">Tez orada</a>
-  </div>
- </section>
-
- <h2 class="section-title">🏅 O‘quv statistikasi va reyting</h2>
- <section class="two-col">
-
-  <div class="panel">
-   <h3>📊 O‘quv statistikasi</h3>
-   <div style="display:flex;justify-content:space-between;margin:18px 0">
-    <span style="color:#94a3b8;font-size:13px">Jami ishlangan testlar</span>
-    <b id="statTests">0</b>
-   </div>
-   <div style="height:1px;background:#263248"></div>
-   <div style="display:flex;justify-content:space-between;margin:18px 0">
-    <span style="color:#94a3b8;font-size:13px">To‘plangan XP</span>
-    <b id="statXp">0</b>
-   </div>
-   <div style="height:1px;background:#263248"></div>
-   <div style="display:flex;justify-content:space-between;margin:18px 0">
-    <span style="color:#94a3b8;font-size:13px">Bajarilgan vazifalar</span>
-    <b id="statTasks">0</b>
-   </div>
-   <p style="color:#64748b;font-size:11px">Statistika platformadagi haqiqiy natijalar bilan bog‘langanda kengayadi.</p>
-  </div>
-
-  <div class="panel" id="ranking">
-   <h3>♛ Reyting jadvali</h3>
-   <div id="leaderboard"></div>
-   <p style="color:#64748b;font-size:11px;margin-top:12px">
-    Hozircha namuna jadval. Haqiqiy umumiy reyting uchun server bazasi kerak.
-   </p>
-  </div>
-
- </section>
-
- <h2 class="section-title" id="profile">👤 Shaxsiy profil</h2>
- <section class="panel profile-panel">
-  <div class="avatar-wrap" id="avatarPreview">👤</div>
-  <div class="profile-details">
-   <h3 id="profileName">O‘quvchi</h3>
-   <p>Login: <span id="profileUsername">—</span></p>
-   <p>ExamLab o‘quvchisi</p>
-   <label class="upload">
-    📷 Rasmni almashtirish
-    <input type="file" id="avatarInput" accept="image/png,image/jpeg,image/webp">
-   </label>
-  </div>
- </section>
-
- <div style="margin-top:20px">
-  <button class="logout" onclick="logout()">↪ Hisobdan chiqish</button>
- </div>
-
- <footer class="footer">© 2026 ExamLab. Barcha huquqlar himoyalangan.</footer>
 </main>
+
+<div class="modal" id="levelModal">
+  <div class="modal-box">
+    <h2>🎉 Tabriklaymiz!</h2>
+    <p>Sen yangi darajaga ko‘tarilding!</p>
+    <h1 id="newLevel" style="color:#c4a8ff;margin-top:15px">2-daraja</h1>
+    <button class="primary" onclick="closeModal()">Davom etish</button>
+  </div>
 </div>
 
-<div id="toast"></div>
-
 <script>
-/* KIRISHNI TEKSHIRISH */
-if(localStorage.getItem("examlab_registered")!=="true"){
- window.location.replace("register.html");
+function getNumber(key){
+  return Number(localStorage.getItem(key)) || 0;
 }
 
-/* FOYDALANUVCHI MA'LUMOTLARI */
-const firstName=localStorage.getItem("examlab_firstName")||"O‘quvchi";
-const lastName=localStorage.getItem("examlab_lastName")||"";
-const username=localStorage.getItem("examlab_username")||"—";
-const fullName=(firstName+" "+lastName).trim();
-
-document.getElementById("welcomeName").textContent=firstName;
-document.getElementById("profileName").textContent=fullName;
-document.getElementById("profileUsername").textContent=username;
-
-/* XP VA DARAJALAR */
-function getXP(){
- return Number(localStorage.getItem("examlab_xp")||0);
-}
-function getTests(){
- return Number(localStorage.getItem("examlab_tests")||0);
-}
-function levelInfo(xp){
- const level=Math.floor(xp/100)+1;
- const current=xp%100;
- const names=["Boshlovchi","Izlanuvchi","Bilimdon","Tadqiqotchi","Ekspert","Ustoz"];
- return {
-  level,
-  current,
-  next:100,
-  name:names[Math.min(level-1,names.length-1)]
- };
-}
-function renderStats(){
- const xp=getXP();
- const tests=getTests();
- const info=levelInfo(xp);
- const completed=Object.keys(getCompleted()).length;
-
- document.getElementById("xpValue").textContent=xp;
- document.getElementById("levelValue").textContent=info.level;
- document.getElementById("levelName").textContent=info.name;
- document.getElementById("testsValue").textContent=tests;
- document.getElementById("tasksValue").textContent=completed;
- document.getElementById("levelBadge").textContent="LEVEL "+info.level;
- document.getElementById("xpFill").style.width=info.current+"%";
- document.getElementById("xpCurrent").textContent=info.current+" XP";
- document.getElementById("xpNext").textContent="100 XP";
- document.getElementById("statTests").textContent=tests;
- document.getElementById("statXp").textContent=xp;
- document.getElementById("statTasks").textContent=completed;
+function getLevel(xp){
+  return Math.floor(xp / 100) + 1;
 }
 
-/* KUNLIK VAZIFALAR */
-const tasks=[
- {id:"t1",name:"Bugun platformaga tashrif buyur",reward:10},
- {id:"t2",name:"Kimyo fanini o‘rgan",reward:20},
- {id:"t3",name:"Bitta mavzuni takrorla",reward:15}
-];
+function getTitle(level){
+  if(level >= 20) return "Afsonaviy";
+  if(level >= 10) return "Usta";
+  if(level >= 5) return "Tajribali";
+  if(level >= 3) return "Bilimdon";
+  return "Boshlovchi";
+}
 
-function todayKey(){
- const d=new Date();
- return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function updateCabinet(){
+  const xp = getNumber("examlab_xp");
+  const level = getLevel(xp);
+  const previousLevel = getNumber("examlab_seen_level");
+
+  const progress = xp % 100;
+
+  document.getElementById("xp").textContent = xp + " XP";
+  document.getElementById("level").textContent = level + "-daraja";
+  document.getElementById("levelTitle").textContent = getTitle(level);
+  document.getElementById("statXP").textContent = xp;
+  document.getElementById("statTests").textContent = getNumber("examlab_tests");
+  document.getElementById("statLevel").textContent = level;
+
+  document.getElementById("levelProgress").style.width = progress + "%";
+
+  document.getElementById("progressText").textContent =
+    (100-progress) + " XP — keyingi darajagacha";
+
+  if(previousLevel === 0){
+    localStorage.setItem("examlab_seen_level",level);
+  }else if(level > previousLevel){
+    document.getElementById("newLevel").textContent = level + "-daraja";
+    document.getElementById("levelModal").style.display = "flex";
+    localStorage.setItem("examlab_seen_level",level);
+  }
+
+  renderTasks();
 }
-function getCompleted(){
- const saved=localStorage.getItem("examlab_tasks");
- if(!saved)return {};
- try{
-  const data=JSON.parse(saved);
-  return data.date===todayKey()?data.done:{};
- }catch(e){return {};}
-}
-function saveCompleted(done){
- localStorage.setItem("examlab_tasks",JSON.stringify({
-  date:todayKey(),done
- }));
-}
+
 function renderTasks(){
- const done=getCompleted();
- const list=document.getElementById("taskList");
- list.innerHTML="";
+  const today = new Date().toLocaleDateString("en-CA");
+  const savedDay = localStorage.getItem("examlab_task_day");
 
- tasks.forEach(task=>{
-  const isDone=!!done[task.id];
-  const item=document.createElement("div");
-  item.className="task"+(isDone?" done":"");
+  if(savedDay !== today){
+    localStorage.setItem("examlab_task_day",today);
+    localStorage.setItem("examlab_task1","false");
+    localStorage.setItem("examlab_task2","false");
+  }
 
-  const checkbox=document.createElement("input");
-  checkbox.type="checkbox";
-  checkbox.checked=isDone;
-  checkbox.disabled=isDone;
-  checkbox.addEventListener("change",()=>{
-   const updated=getCompleted();
-   if(updated[task.id])return;
-   updated[task.id]=true;
-   saveCompleted(updated);
-   localStorage.setItem("examlab_xp",getXP()+task.reward);
-   showToast("Ajoyib! +"+task.reward+" XP qo‘shildi.");
-   renderTasks();
-   renderStats();
-   renderLeaderboard();
+  [1,2].forEach(id=>{
+    const done = localStorage.getItem("examlab_task"+id) === "true";
+    const button = document.getElementById("task"+id);
+    button.textContent = done ? "Bajarildi ✓" : "Bajarish";
+    button.disabled = done;
   });
-
-  const info=document.createElement("div");
-  info.className="task-info";
-
-  const name=document.createElement("div");
-  name.className="task-name";
-  name.textContent=task.name;
-
-  const reward=document.createElement("div");
-  reward.className="task-reward";
-  reward.textContent="⚡ +"+task.reward+" XP";
-
-  info.append(name,reward);
-
-  const status=document.createElement("span");
-  status.className="task-status";
-  status.textContent=isDone?"Bajarildi":"";
-
-  item.append(checkbox,info,status);
-  list.appendChild(item);
- });
 }
 
-/* REYTING — NAMUNA */
-function renderLeaderboard(){
- const xp=getXP();
- const board=[
-  {name:"Sardor",xp:420,icon:"🥇"},
-  {name:"Madina",xp:310,icon:"🥈"},
-  {name:"Aziz",xp:250,icon:"🥉"},
-  {name:username,xp:xp,icon:"👤",you:true}
- ];
- board.sort((a,b)=>b.xp-a.xp);
- const container=document.getElementById("leaderboard");
- container.innerHTML="";
+function completeTask(id,reward){
+  const key = "examlab_task"+id;
 
- board.forEach((person,index)=>{
-  const row=document.createElement("div");
-  row.className="rank-row";
-  const rank=document.createElement("span");
-  rank.className="rank-num";
-  rank.textContent="#"+(index+1);
+  if(localStorage.getItem(key) === "true") return;
 
-  const avatar=document.createElement("span");
-  avatar.className="rank-avatar";
-  avatar.textContent=person.icon;
+  localStorage.setItem(key,"true");
+  localStorage.setItem("examlab_xp",getNumber("examlab_xp")+reward);
 
-  const name=document.createElement("span");
-  name.className="rank-name";
-  name.textContent=person.you?"Siz ("+person.name+")":person.name;
-
-  const points=document.createElement("span");
-  points.className="rank-xp";
-  points.textContent=person.xp+" XP";
-
-  row.append(rank,avatar,name,points);
-  container.appendChild(row);
- });
+  updateCabinet();
 }
 
-/* AVATAR */
-const avatarPreview=document.getElementById("avatarPreview");
-const miniAvatar=document.getElementById("miniAvatar");
-
-function showAvatar(src){
- avatarPreview.innerHTML="";
- miniAvatar.innerHTML="";
- const big=document.createElement("img");
- const small=document.createElement("img");
- big.src=src;
- small.src=src;
- avatarPreview.appendChild(big);
- miniAvatar.appendChild(small);
+function closeModal(){
+  document.getElementById("levelModal").style.display="none";
 }
-const savedAvatar=localStorage.getItem("examlab_avatar");
-if(savedAvatar)showAvatar(savedAvatar);
+
+function comingSoon(){
+  alert("Bu fan tez orada qo‘shiladi!");
+}
+
+function logout(){
+  if(confirm("Kabinetdan chiqmoqchimisiz?")){
+    localStorage.removeItem("examlab_registered");
+    localStorage.removeItem("examlab_access_token");
+    localStorage.removeItem("examlab_refresh_token");
+    localStorage.removeItem("examlab_username");
+    localStorage.removeItem("examlab_user_id");
+    location.href="index.html";
+  }
+}
+
+const firstName = localStorage.getItem("examlab_first_name") || "";
+const username = localStorage.getItem("examlab_username") || "";
+document.getElementById("userName").textContent =
+  firstName || username || "O‘quvchi";
+
+const savedAvatar = localStorage.getItem("examlab_avatar");
+document.getElementById("avatar").src = savedAvatar ||
+  "data:image/svg+xml,"+encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" fill="#30234c"/><text x="50%" y="58%" font-size="45" text-anchor="middle" fill="#c4a8ff">👤</text></svg>'
+  );
 
 document.getElementById("avatarInput").addEventListener("change",function(){
- const file=this.files[0];
- if(!file)return;
+  const file = this.files[0];
+  if(!file) return;
 
- if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-  showToast("Faqat JPG, PNG yoki WEBP rasm tanlang.");
-  this.value="";
-  return;
- }
- if(file.size>3*1024*1024){
-  showToast("Rasm hajmi 3 MB dan oshmasligi kerak.");
-  this.value="";
-  return;
- }
+  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+    alert("PNG, JPG yoki WEBP rasm tanlang.");
+    return;
+  }
 
- const reader=new FileReader();
- reader.onload=function(e){
-  const img=new Image();
-  img.onload=function(){
-   const canvas=document.createElement("canvas");
-   const size=400;
-   canvas.width=size;
-   canvas.height=size;
-   const ctx=canvas.getContext("2d");
-   const crop=Math.min(img.width,img.height);
-   const sx=(img.width-crop)/2;
-   const sy=(img.height-crop)/2;
-   ctx.drawImage(img,sx,sy,crop,crop,0,0,size,size);
-   const compressed=canvas.toDataURL("image/jpeg",0.8);
+  if(file.size > 3*1024*1024){
+    alert("Rasm hajmi 3 MB dan kichik bo‘lishi kerak.");
+    return;
+  }
 
-   try{
-    localStorage.setItem("examlab_avatar",compressed);
-    showAvatar(compressed);
-    showToast("Profil rasmi yangilandi!");
-   }catch(err){
-    showToast("Rasmni saqlash uchun joy yetarli emas.");
-   }
+  const reader = new FileReader();
+  reader.onload = function(){
+    const img = new Image();
+    img.onload = function(){
+      const canvas = document.createElement("canvas");
+      canvas.width=400;
+      canvas.height=400;
+      const ctx=canvas.getContext("2d");
+      const size=Math.min(img.width,img.height);
+      ctx.drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,400,400);
+      const data=canvas.toDataURL("image/jpeg",0.8);
+      try{
+        localStorage.setItem("examlab_avatar",data);
+        document.getElementById("avatar").src=data;
+      }catch(e){
+        alert("Rasmni saqlash uchun joy yetarli emas.");
+      }
+    };
+    img.src=reader.result;
   };
-  img.src=e.target.result;
- };
- reader.readAsDataURL(file);
+  reader.readAsDataURL(file);
 });
 
-/* CHIQISH */
-function logout(){
- if(!confirm("Hisobdan chiqishni xohlaysizmi?"))return;
-
- [
-  "examlab_registered",
-  "examlab_access_token",
-  "examlab_refresh_token",
-  "examlab_token_expiry",
-  "examlab_user_id",
-  "examlab_firstName",
-  "examlab_lastName",
-  "examlab_username",
-  "examlab_avatar"
- ].forEach(key=>localStorage.removeItem(key));
-
- window.location.replace("index.html");
-}
-
-function showToast(text){
- const toast=document.getElementById("toast");
- toast.textContent=text;
- toast.style.display="block";
- setTimeout(()=>toast.style.display="none",2500);
-}
-
-/* BOSHLANG‘ICH YUKLASH */
-renderStats();
-renderTasks();
-renderLeaderboard();
+updateCabinet();
 </script>
+
 </body>
 </html>
