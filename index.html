@@ -2,250 +2,499 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="ExamLab — barcha fanlar bo‘yicha imtihonlarga tayyorlov platformasi.">
-<title>ExamLab | Ta'lim platformasi</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamLab — Bilimingizni yangi bosqichga olib chiqing</title>
+  <meta name="description" content="ExamLab — barcha fanlardan imtihonlarga tayyorlanish platformasi.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<style>
-.language-switch {
-  display:flex;
-  gap:7px;
-}
-.language-switch button {
-  background:#182130;
-  color:#aab3c2;
-  border:1px solid #303b4d;
-  border-radius:8px;
-  padding:9px 12px;
-  cursor:pointer;
-}
-.language-switch button.active {
-  background:#8b5cf6;
-  color:white;
-}
-.card {
-  display:block;
-  text-decoration:none;
-  color:inherit;
-}
-.card-link {
-  display:inline-block;
-  color:#a78bfa;
-  margin-top:16px;
-  font-weight:700;
-}
-.card.disabled {
-  opacity:.65;
-  cursor:default;
-}
-@media(max-width:600px) {
-  header {
-    flex-wrap:wrap;
-    gap:15px;
-  }
-  nav {
-    order:3;
-    width:100%;
-    justify-content:space-between;
-  }
-}
-</style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #080b12;
+      color: #f8fafc;
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1150px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,11,18,.94);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #20283a;
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      color: #a78bfa;
+      letter-spacing: -1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    nav a:hover { color: #a78bfa; }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    select {
+      background: #151d2b;
+      color: white;
+      border: 1px solid #30394d;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: .2s;
+      text-align: center;
+    }
+
+    .primary {
+      background: #8b5cf6;
+      color: white;
+    }
+
+    .primary:hover {
+      background: #7c3aed;
+      transform: translateY(-2px);
+    }
+
+    .secondary {
+      border: 1px solid #46506a;
+      color: #e2e8f0;
+    }
+
+    .secondary:hover { border-color: #a78bfa; }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(ellipse at 75% 40%, #542d9b44, transparent 45%),
+        radial-gradient(ellipse at 15% 90%, #263d7b22, transparent 40%);
+    }
+
+    .hero-content { max-width: 750px; }
+
+    .tag {
+      display: inline-block;
+      color: #c4b5fd;
+      background: #8b5cf622;
+      border: 1px solid #8b5cf655;
+      padding: 7px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    h1 span { color: #a78bfa; }
+
+    .hero p {
+      color: #aab4c5;
+      max-width: 580px;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section { padding: 85px 0; }
+
+    .section-title {
+      text-align: center;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 42px;
+    }
+
+    .subjects {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .subject {
+      background: #111827;
+      border: 1px solid #273247;
+      border-radius: 16px;
+      padding: 27px 22px;
+      transition: .25s;
+    }
+
+    .subject:hover {
+      transform: translateY(-6px);
+      border-color: #8b5cf6;
+      background: #151d2d;
+    }
+
+    .subject-icon {
+      font-size: 34px;
+      margin-bottom: 18px;
+    }
+
+    .subject h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .subject p {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .subject-link {
+      color: #a78bfa;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature {
+      padding: 25px;
+      border: 1px solid #273247;
+      border-radius: 15px;
+      background: #0e1522;
+    }
+
+    .feature h3 { margin-bottom: 10px; }
+
+    .feature p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 55px 25px;
+      background: linear-gradient(120deg, #21153f, #111827);
+      border: 1px solid #493276;
+      border-radius: 22px;
+    }
+
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: #b4bfd0;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      border-top: 1px solid #20283a;
+      padding: 30px 0;
+      color: #8290a5;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    @media(max-width: 850px) {
+      .subjects { grid-template-columns: repeat(2, 1fr); }
+      .features { grid-template-columns: 1fr; }
+      nav { gap: 12px; }
+    }
+
+    @media(max-width: 600px) {
+      .navbar { flex-wrap: wrap; padding: 15px 0; }
+      nav { order: 3; width: 100%; justify-content: center; }
+      .right { margin-left: auto; }
+      .right .btn { padding: 9px 12px; font-size: 12px; }
+      .hero { min-height: 490px; }
+      .section { padding: 60px 0; }
+      .subjects { grid-template-columns: 1fr; }
+      .section-title { font-size: 28px; }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">Exam<span>Lab</span></div>
+  <div class="container navbar">
+    <a href="index.html" class="logo">ExamLab.</a>
 
-  <nav>
-    <a href="#home" data-i18n="home">Bosh sahifa</a>
-    <a href="#subjects" data-i18n="subjects">Fanlar</a>
-    <a href="#about" data-i18n="about">Biz haqimizda</a>
-  </nav>
+    <nav>
+      <a href="#home" data-i="home">Bosh sahifa</a>
+      <a href="#subjects" data-i="subjects">Fanlar</a>
+      <a href="#about" data-i="about">Biz haqimizda</a>
+    </nav>
 
-  <div class="language-switch">
-    <button class="active" data-lang="uz">UZ</button>
-    <button data-lang="ru">RU</button>
-    <button data-lang="en">EN</button>
+    <div class="right">
+      <select id="language" aria-label="Tilni tanlash">
+        <option value="uz">UZ</option>
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+      </select>
+      <a href="register.html" class="btn primary" data-i="register">
+        Ro‘yxatdan o‘tish
+      </a>
+    </div>
   </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="tag" data-i18n="tag">
-    YANGI AVLOD TA'LIM PLATFORMASI
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="tag" data-i="tag">Yangi avlod ta’lim platformasi</div>
+
+        <h1>
+          <span data-i="title1">Bilimingizni</span><br>
+          <span data-i="title2">yangi bosqichga</span><br>
+          <span data-i="title3">olib chiqing.</span>
+        </h1>
+
+        <p data-i="description">
+          Imtihonlarga puxta tayyorlaning, bilimlaringizni sinang
+          va o‘z maqsadlaringiz sari ishonch bilan harakat qiling.
+        </p>
+
+        <div class="hero-actions">
+          <a href="register.html" class="btn primary" data-i="start">
+            Ro‘yxatdan o‘tish
+          </a>
+          <a href="#subjects" class="btn secondary" data-i="explore">
+            Fanlarni ko‘rish
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="subjects">
+    <div class="container">
+      <h2 class="section-title" data-i="subjectTitle">Fanlar</h2>
+      <p class="section-desc" data-i="subjectDesc">
+        O‘zingizga kerakli yo‘nalishni tanlang.
+      </p>
+
+      <div class="subjects">
+        <a href="test.html" class="subject">
+          <div class="subject-icon">🧪</div>
+          <h3 data-i="chemistry">Kimyo</h3>
+          <p data-i="chemistryDesc">Milliy sertifikat va mavzulashtirilgan testlar.</p>
+          <span class="subject-link" data-i="learn">Boshlash →</span>
+        </a>
+
+        <a href="#" class="subject">
+          <div class="subject-icon">🧬</div>
+          <h3 data-i="biology">Biologiya</h3>
+          <p data-i="biologyDesc">Biologiya bo‘yicha bilimlaringizni sinang.</p>
+          <span class="subject-link" data-i="soon">Tez orada →</span>
+        </a>
+
+        <a href="#" class="subject">
+          <div class="subject-icon">📐</div>
+          <h3 data-i="math">Matematika</h3>
+          <p data-i="mathDesc">Mantiqiy va matematik masalalarni yeching.</p>
+          <span class="subject-link" data-i="soon">Tez orada →</span>
+        </a>
+
+        <a href="#" class="subject">
+          <div class="subject-icon">🌍</div>
+          <h3 data-i="english">Ingliz tili</h3>
+          <p data-i="englishDesc">Til bilimlaringizni rivojlantiring.</p>
+          <span class="subject-link" data-i="soon">Tez orada →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <h2 class="section-title" data-i="whyTitle">Nega ExamLab?</h2>
+      <p class="section-desc" data-i="whyDesc">
+        Samarali tayyorgarlik uchun kerakli imkoniyatlar.
+      </p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>🎯 <span data-i="f1title">Maqsadli tayyorgarlik</span></h3>
+          <p data-i="f1desc">Bilimingizni testlar orqali muntazam tekshiring.</p>
+        </div>
+
+        <div class="feature">
+          <h3>📊 <span data-i="f2title">Natijalar tahlili</span></h3>
+          <p data-i="f2desc">O‘z natijalaringizni kuzatib boring.</p>
+        </div>
+
+        <div class="feature">
+          <h3>💡 <span data-i="f3title">Qulay o‘rganish</span></h3>
+          <p data-i="f3desc">Istalgan vaqtda va qurilmada tayyorlaning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta">
+      <h2 data-i="ctaTitle">Tayyorgarlikni bugun boshlang!</h2>
+      <p data-i="ctaDesc">ExamLab bilan bilim sari yangi qadam tashlang.</p>
+      <a href="register.html" class="btn primary" data-i="register">
+        Ro‘yxatdan o‘tish
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 ExamLab. <span data-i="footer">Barcha huquqlar himoyalangan.</span>
   </div>
-
-  <h1 data-i18n="heading">
-    Bilimingizni <span>yangi bosqichga</span> olib chiqing.
-  </h1>
-
-  <p data-i18n="description">
-    Barcha fanlar bo‘yicha testlar, sinov imtihonlari
-    va bilim darajangizni tekshirish uchun yagona platforma.
-  </p>
-
-  <a href="#subjects" class="main-btn" data-i18n="start">
-    Boshlash →
-  </a>
-</section>
-
-<section class="subjects" id="subjects">
-
-  <h2 class="section-title" data-i18n="choose">
-    Fanlarni tanlang
-  </h2>
-
-  <p class="section-desc" data-i18n="chooseDesc">
-    O‘zingizga kerakli yo‘nalishda tayyorgarlikni boshlang.
-  </p>
-
-  <div class="cards">
-
-    <a href="test.html" class="card">
-      <div class="icon">⚗️</div>
-      <h3 data-i18n="chemistry">Kimyo</h3>
-      <p data-i18n="chemistryDesc">
-        Milliy sertifikat va mavzulashtirilgan testlar.
-      </p>
-      <span class="card-link" data-i18n="beginTest">
-        Testni boshlash →
-      </span>
-    </a>
-
-    <div class="card disabled">
-      <div class="icon">🧬</div>
-      <h3 data-i18n="biology">Biologiya</h3>
-      <p data-i18n="biologyDesc">
-        Biologiya bo‘yicha testlar.
-      </p>
-      <span class="card-link" data-i18n="coming">
-        Tez orada
-      </span>
-    </div>
-
-    <div class="card disabled">
-      <div class="icon">📐</div>
-      <h3 data-i18n="math">Matematika</h3>
-      <p data-i18n="mathDesc">
-        Turli darajadagi mashqlar va sinovlar.
-      </p>
-      <span class="card-link" data-i18n="coming">
-        Tez orada
-      </span>
-    </div>
-
-    <div class="card disabled">
-      <div class="icon">🌍</div>
-      <h3 data-i18n="english">Ingliz tili</h3>
-      <p data-i18n="englishDesc">
-        Til bilimlaringizni mustahkamlang.
-      </p>
-      <span class="card-link" data-i18n="coming">
-        Tez orada
-      </span>
-    </div>
-
-  </div>
-</section>
-
-<footer id="about" data-i18n="footer">
-  © 2026 ExamLab. Barcha huquqlar himoyalangan.
 </footer>
 
 <script>
 const translations = {
   uz: {
-    home:"Bosh sahifa",
-    subjects:"Fanlar",
-    about:"Biz haqimizda",
-    tag:"YANGI AVLOD TA'LIM PLATFORMASI",
-    heading:'Bilimingizni <span>yangi bosqichga</span> olib chiqing.',
-    description:"Barcha fanlar bo‘yicha testlar, sinov imtihonlari va bilim darajangizni tekshirish uchun yagona platforma.",
-    start:"Boshlash →",
-    choose:"Fanlarni tanlang",
-    chooseDesc:"O‘zingizga kerakli yo‘nalishda tayyorgarlikni boshlang.",
-    chemistry:"Kimyo",
-    chemistryDesc:"Milliy sertifikat va mavzulashtirilgan testlar.",
-    beginTest:"Testni boshlash →",
-    biology:"Biologiya",
-    biologyDesc:"Biologiya bo‘yicha testlar.",
-    math:"Matematika",
-    mathDesc:"Turli darajadagi mashqlar va sinovlar.",
-    english:"Ingliz tili",
-    englishDesc:"Til bilimlaringizni mustahkamlang.",
-    coming:"Tez orada",
-    footer:"© 2026 ExamLab. Barcha huquqlar himoyalangan."
+    home:"Bosh sahifa", subjects:"Fanlar", about:"Biz haqimizda",
+    register:"Ro‘yxatdan o‘tish",
+    tag:"Yangi avlod ta’lim platformasi",
+    title1:"Bilimingizni", title2:"yangi bosqichga", title3:"olib chiqing.",
+    description:"Imtihonlarga puxta tayyorlaning, bilimlaringizni sinang va o‘z maqsadlaringiz sari ishonch bilan harakat qiling.",
+    start:"Ro‘yxatdan o‘tish", explore:"Fanlarni ko‘rish",
+    subjectTitle:"Fanlar", subjectDesc:"O‘zingizga kerakli yo‘nalishni tanlang.",
+    chemistry:"Kimyo", chemistryDesc:"Milliy sertifikat va mavzulashtirilgan testlar.",
+    biology:"Biologiya", biologyDesc:"Biologiya bo‘yicha bilimlaringizni sinang.",
+    math:"Matematika", mathDesc:"Mantiqiy va matematik masalalarni yeching.",
+    english:"Ingliz tili", englishDesc:"Til bilimlaringizni rivojlantiring.",
+    learn:"Boshlash →", soon:"Tez orada →",
+    whyTitle:"Nega ExamLab?", whyDesc:"Samarali tayyorgarlik uchun kerakli imkoniyatlar.",
+    f1title:"Maqsadli tayyorgarlik", f1desc:"Bilimingizni testlar orqali muntazam tekshiring.",
+    f2title:"Natijalar tahlili", f2desc:"O‘z natijalaringizni kuzatib boring.",
+    f3title:"Qulay o‘rganish", f3desc:"Istalgan vaqtda va qurilmada tayyorlaning.",
+    ctaTitle:"Tayyorgarlikni bugun boshlang!",
+    ctaDesc:"ExamLab bilan bilim sari yangi qadam tashlang.",
+    footer:"Barcha huquqlar himoyalangan."
   },
-
   ru: {
-    home:"Главная",
-    subjects:"Предметы",
-    about:"О нас",
-    tag:"ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА НОВОГО ПОКОЛЕНИЯ",
-    heading:'Выведите знания <span>на новый уровень</span>.',
-    description:"Единая платформа для тестов, пробных экзаменов и проверки знаний по всем предметам.",
-    start:"Начать →",
-    choose:"Выберите предмет",
-    chooseDesc:"Начните подготовку по нужному направлению.",
-    chemistry:"Химия",
-    chemistryDesc:"Национальный сертификат и тематические тесты.",
-    beginTest:"Начать тест →",
-    biology:"Биология",
-    biologyDesc:"Тесты по биологии.",
-    math:"Математика",
-    mathDesc:"Упражнения и тесты разных уровней.",
-    english:"Английский язык",
-    englishDesc:"Улучшайте свои языковые знания.",
-    coming:"Скоро",
-    footer:"© 2026 ExamLab. Все права защищены."
+    home:"Главная", subjects:"Предметы", about:"О нас",
+    register:"Регистрация",
+    tag:"Образовательная платформа нового поколения",
+    title1:"Поднимите", title2:"свои знания", title3:"на новый уровень.",
+    description:"Готовьтесь к экзаменам, проверяйте свои знания и уверенно двигайтесь к своим целям.",
+    start:"Регистрация", explore:"Посмотреть предметы",
+    subjectTitle:"Предметы", subjectDesc:"Выберите нужное направление.",
+    chemistry:"Химия", chemistryDesc:"Национальный сертификат и тематические тесты.",
+    biology:"Биология", biologyDesc:"Проверяйте свои знания по биологии.",
+    math:"Математика", mathDesc:"Решайте логические и математические задачи.",
+    english:"Английский язык", englishDesc:"Развивайте языковые навыки.",
+    learn:"Начать →", soon:"Скоро →",
+    whyTitle:"Почему ExamLab?", whyDesc:"Всё необходимое для эффективной подготовки.",
+    f1title:"Целевая подготовка", f1desc:"Регулярно проверяйте знания с помощью тестов.",
+    f2title:"Анализ результатов", f2desc:"Следите за своими результатами.",
+    f3title:"Удобное обучение", f3desc:"Готовьтесь в любое время и на любом устройстве.",
+    ctaTitle:"Начните подготовку сегодня!",
+    ctaDesc:"Сделайте новый шаг к знаниям вместе с ExamLab.",
+    footer:"Все права защищены."
   },
-
   en: {
-    home:"Home",
-    subjects:"Subjects",
-    about:"About us",
-    tag:"NEXT-GENERATION EDUCATION PLATFORM",
-    heading:'Take your knowledge <span>to the next level</span>.',
-    description:"One platform for tests, mock exams and checking your knowledge across all subjects.",
-    start:"Get started →",
-    choose:"Choose a subject",
-    chooseDesc:"Start preparing in your preferred subject.",
-    chemistry:"Chemistry",
-    chemistryDesc:"National certificate and topic-based tests.",
-    beginTest:"Start test →",
-    biology:"Biology",
-    biologyDesc:"Biology practice tests.",
-    math:"Mathematics",
-    mathDesc:"Exercises and tests at different levels.",
-    english:"English",
-    englishDesc:"Strengthen your language skills.",
-    coming:"Coming soon",
-    footer:"© 2026 ExamLab. All rights reserved."
+    home:"Home", subjects:"Subjects", about:"About us",
+    register:"Sign up",
+    tag:"Next-generation learning platform",
+    title1:"Take your", title2:"knowledge to", title3:"the next level.",
+    description:"Prepare for exams, test your knowledge and move confidently towards your goals.",
+    start:"Sign up", explore:"Explore subjects",
+    subjectTitle:"Subjects", subjectDesc:"Choose the subject you need.",
+    chemistry:"Chemistry", chemistryDesc:"National Certificate and topic-based tests.",
+    biology:"Biology", biologyDesc:"Test your biology knowledge.",
+    math:"Mathematics", mathDesc:"Solve logical and mathematical problems.",
+    english:"English", englishDesc:"Develop your language skills.",
+    learn:"Start →", soon:"Coming soon →",
+    whyTitle:"Why ExamLab?", whyDesc:"Everything you need for effective preparation.",
+    f1title:"Focused preparation", f1desc:"Regularly test your knowledge with quizzes.",
+    f2title:"Results analysis", f2desc:"Keep track of your results.",
+    f3title:"Convenient learning", f3desc:"Prepare anytime, on any device.",
+    ctaTitle:"Start preparing today!",
+    ctaDesc:"Take a new step towards knowledge with ExamLab.",
+    footer:"All rights reserved."
   }
 };
 
-function changeLanguage(lang) {
-  document.documentElement.lang = lang;
+const languageSelect = document.getElementById("language");
 
-  document.querySelectorAll("[data-i18n]").forEach(el => {
-    const key = el.dataset.i18n;
-    if (translations[lang][key]) {
-      el.innerHTML = translations[lang][key];
-    }
-  });
+function setLanguage(language) {
+  const words = translations[language] || translations.uz;
+  document.documentElement.lang = language;
 
-  document.querySelectorAll("[data-lang]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.lang === lang);
+  document.querySelectorAll("[data-i]").forEach(element => {
+    const key = element.dataset.i;
+    if (words[key]) element.textContent = words[key];
   });
 }
 
-document.querySelectorAll("[data-lang]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    changeLanguage(btn.dataset.lang);
-  });
+languageSelect.addEventListener("change", event => {
+  setLanguage(event.target.value);
 });
+
+setLanguage("uz");
 </script>
 
 </body>
