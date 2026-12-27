@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamLab — Shaxsiy kabinet</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080b12;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid #263044;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  color: #a78bfa;
+}
+
+main {
+  padding: 40px 0;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 28px;
+  background: #111827;
+  border: 1px solid #293449;
+  border-radius: 18px;
+  margin-bottom: 38px;
+}
+
+.avatar-area {
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  border: 3px solid #8b5cf6;
+  object-fit: cover;
+  background: #25213a;
+}
+
+.upload-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.profile-info h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.profile-info p {
+  color: #94a3b8;
+  margin-top: 7px;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.card {
+  display: block;
+  padding: 28px;
+  border: 1px solid #30394d;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #171d2c, #101522);
+  color: white;
+  text-decoration: none;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #8b5cf6;
+}
+
+.icon {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 20px;
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.soon {
+  opacity: .5;
+}
+
+.logout {
+  margin-top: 30px;
+  padding: 12px 18px;
+  background: #252d3d;
+  border: 1px solid #39445a;
+  color: white;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+#fileInput {
+  display: none;
+}
+
+#message {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #4ade80;
+}
+
+@media(max-width:650px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .profile {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-info h1 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">ExamLab.</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="profile">
+
+    <div class="avatar-area">
+      <img
+        id="avatar"
+        class="avatar"
+        alt="Profil rasmi"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='60' fill='%2325213a'/%3E%3Ccircle cx='60' cy='43' r='23' fill='%23a78bfa'/%3E%3Cpath d='M18 112c2-29 18-43 42-43s40 14 42 43' fill='%23a78bfa'/%3E%3C/svg%3E"
+      >
+
+      <label for="fileInput" class="upload-btn">
+        📷 Rasmni almashtirish
+      </label>
+
+      <input
+        type="file"
+        id="fileInput"
+        accept="image/png,image/jpeg,image/webp"
+      >
+
+      <div id="message"></div>
+    </div>
+
+    <div class="profile-info">
+      <h1>Shaxsiy kabinet</h1>
+      <p>Xush kelibsiz, <strong id="userName">Foydalanuvchi</strong>!</p>
+      <p>Ism: <strong id="firstName">—</strong></p>
+      <p>Familiya: <strong id="lastName">—</strong></p>
+      <p>Login: <strong id="username">—</strong></p>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">Fanlarni tanlang</h2>
+
+  <div class="cards">
+
+    <a href="chemistry.html" class="card">
+      <div class="icon">🧪</div>
+      <h2>Kimyo</h2>
+      <p>Milliy sertifikat va mavzulashtirilgan testlar.</p>
+      <span class="status">Testlarni boshlash →</span>
+    </a>
+
+    <div class="card soon">
+      <div class="icon">🧬</div>
+      <h2>Biologiya</h2>
+      <p>Biologiya fanidan testlar.</p>
+      <span class="status">Tez orada</span>
+    </div>
+
+    <div class="card soon">
+      <div class="icon">📐</div>
+      <h2>Matematika</h2>
+      <p>Matematika fanidan testlar.</p>
+      <span class="status">Tez orada</span>
+    </div>
+
+    <div class="card soon">
+      <div class="icon">🌍</div>
+      <h2>Ingliz tili</h2>
+      <p>Ingliz tili bo‘yicha testlar.</p>
+      <span class="status">Tez orada</span>
+    </div>
+
+  </div>
+
+  <button class="logout" onclick="logout()">Chiqish</button>
+
+</main>
+
+<script>
+const registered =
+  localStorage.getItem("examlab_registered") === "true";
+
+if (!registered) {
+  window.location.href = "register.html";
+}
+
+const firstName =
+  localStorage.getItem("examlab_firstName") || "—";
+
+const lastName =
+  localStorage.getItem("examlab_lastName") || "—";
+
+const username =
+  localStorage.getItem("examlab_username") || "—";
+
+document.getElementById("firstName").textContent = firstName;
+document.getElementById("lastName").textContent = lastName;
+document.getElementById("username").textContent = username;
+document.getElementById("userName").textContent =
+  firstName === "—" ? "Foydalanuvchi" : firstName;
+
+// Avval yuklangan avatarni ko‘rsatish
+const savedAvatar = localStorage.getItem("examlab_avatar");
+
+if (savedAvatar) {
+  document.getElementById("avatar").src = savedAvatar;
+}
+
+// Yangi avatar yuklash
+document.getElementById("fileInput").addEventListener("change", function(event) {
+  const file = event.target.files[0];
+  const message = document.getElementById("message");
+
+  if (!file) return;
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    message.style.color = "#f87171";
+    message.textContent = "Faqat JPG, PNG yoki WEBP rasm yuklang.";
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 3 * 1024 * 1024) {
+    message.style.color = "#f87171";
+    message.textContent = "Rasm hajmi 3 MB dan oshmasin.";
+    this.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const img = new Image();
+
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      const size = 400;
+
+      canvas.width = size;
+      canvas.height = size;
+
+      const ctx = canvas.getContext("2d");
+
+      const cropSize = Math.min(img.width, img.height);
+      const sx = (img.width - cropSize) / 2;
+      const sy = (img.height - cropSize) / 2;
+
+      ctx.drawImage(
+        img,
+        sx, sy, cropSize, cropSize,
+        0, 0, size, size
+      );
+
+      const compressed = canvas.toDataURL("image/jpeg", 0.8);
+
+      try {
+        localStorage.setItem("examlab_avatar", compressed);
+
+        document.getElementById("avatar").src = compressed;
+
+        message.style.color = "#4ade80";
+        message.textContent = "Profil rasmi muvaffaqiyatli yangilandi!";
+      } catch (error) {
+        message.style.color = "#f87171";
+        message.textContent = "Xotira joyi yetarli emas. Boshqa rasm tanlang.";
+      }
+    };
+
+    img.onerror = function() {
+      message.style.color = "#f87171";
+      message.textContent = "Rasmni ochib bo‘lmadi.";
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+  this.value = "";
+});
+
+function logout() {
+  localStorage.removeItem("examlab_registered");
+  localStorage.removeItem("examlab_firstName");
+  localStorage.removeItem("examlab_lastName");
+  localStorage.removeItem("examlab_username");
+
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
