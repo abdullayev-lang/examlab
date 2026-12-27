@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -75,7 +76,27 @@ input:focus {
   border-color: #8b5cf6;
 }
 
-button {
+.password-box {
+  position: relative;
+}
+
+.password-box input {
+  padding-right: 55px;
+}
+
+.password-box button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 19px;
+}
+
+.submit-btn {
   width: 100%;
   padding: 15px;
   margin-top: 25px;
@@ -88,7 +109,7 @@ button {
   cursor: pointer;
 }
 
-button:disabled {
+.submit-btn:disabled {
   opacity: .6;
   cursor: not-allowed;
 }
@@ -154,22 +175,36 @@ button:disabled {
     >
 
     <label for="password">Parol</label>
-    <input
-      type="password"
-      id="password"
-      placeholder="Kamida 8 ta belgi"
-      required
-    >
+    <div class="password-box">
+      <input
+        type="password"
+        id="password"
+        placeholder="Kamida 8 ta belgi"
+        required
+      >
+      <button
+        type="button"
+        onclick="togglePassword('password', this)"
+        aria-label="Parolni ko‘rsatish"
+      >👁</button>
+    </div>
 
     <label for="confirmPassword">Parolni tasdiqlang</label>
-    <input
-      type="password"
-      id="confirmPassword"
-      placeholder="Parolni qayta kiriting"
-      required
-    >
+    <div class="password-box">
+      <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Parolni qayta kiriting"
+        required
+      >
+      <button
+        type="button"
+        onclick="togglePassword('confirmPassword', this)"
+        aria-label="Parolni ko‘rsatish"
+      >👁</button>
+    </div>
 
-    <button type="submit" id="submitBtn">
+    <button type="submit" class="submit-btn" id="submitBtn">
       Ro‘yxatdan o‘tish
     </button>
 
@@ -191,6 +226,18 @@ const SUPABASE_KEY =
 const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
 const button = document.getElementById("submitBtn");
+
+function togglePassword(id, eyeButton) {
+  const input = document.getElementById(id);
+
+  if (input.type === "password") {
+    input.type = "text";
+    eyeButton.textContent = "🙈";
+  } else {
+    input.type = "password";
+    eyeButton.textContent = "👁";
+  }
+}
 
 form.addEventListener("submit", async function(event) {
   event.preventDefault();
