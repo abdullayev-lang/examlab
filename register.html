@@ -4,191 +4,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ExamLab — Ro‘yxatdan o‘tish</title>
-
+<title>ExamLab | Ro‘yxatdan o‘tish</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  min-height:100vh;background:#080b12;color:white;
-  font-family:Arial,sans-serif;display:flex;
-  align-items:center;justify-content:center;padding:20px
-}
-.container{
-  width:100%;max-width:440px;padding:32px;
-  background:#111827;border:1px solid #293449;border-radius:20px
-}
-.logo{text-align:center;color:#a78bfa;font-size:30px;font-weight:900;margin-bottom:24px}
-h1{text-align:center;font-size:25px;margin-bottom:10px}
-.subtitle{text-align:center;color:#94a3b8;font-size:14px;margin-bottom:25px}
-label{display:block;margin:16px 0 8px;color:#cbd5e1;font-size:13px}
-input{
-  width:100%;padding:14px;border:1px solid #344155;
-  border-radius:10px;background:#080b12;color:white;outline:none;font-size:15px
-}
-input:focus{border-color:#8b5cf6}
-.password-box{position:relative}
-.password-box input{padding-right:55px}
-.eye-btn{
-  position:absolute;right:5px;top:5px;width:44px;height:44px;
-  padding:0;border:0;border-radius:8px;background:transparent;
-  color:white;font-size:20px;cursor:pointer
-}
-.submit-btn{
-  width:100%;padding:15px;margin-top:25px;border:0;
-  border-radius:10px;background:linear-gradient(90deg,#7c3aed,#6366f1);
-  color:white;font-size:16px;font-weight:bold;cursor:pointer
-}
-.submit-btn:disabled{opacity:.6;cursor:wait}
-#message{margin-top:17px;text-align:center;font-size:14px;line-height:1.6}
-.back{display:block;text-align:center;color:#a78bfa;text-decoration:none;margin-top:22px;font-size:14px}
+*{box-sizing:border-box}
+body{margin:0;background:#080b12;color:white;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{width:100%;max-width:430px;background:#111827;border:1px solid #293449;border-radius:20px;padding:30px}
+.logo{text-align:center;color:#a78bfa;font-size:30px;font-weight:bold;margin-bottom:25px}
+h2{text-align:center;margin-bottom:8px}
+.sub{text-align:center;color:#94a3b8;margin-bottom:25px}
+label{display:block;margin:15px 0 7px;color:#cbd5e1;font-size:14px}
+input{width:100%;padding:13px;border-radius:9px;border:1px solid #344155;background:#080b12;color:white;font-size:15px}
+.password{position:relative}
+.password input{padding-right:55px}
+.eye{position:absolute;right:5px;top:5px;height:40px;width:42px;background:transparent;border:0;color:white;cursor:pointer}
+.submit{width:100%;padding:15px;margin-top:24px;border:0;border-radius:9px;background:#7c3aed;color:white;font-weight:bold;font-size:16px;cursor:pointer}
+#message{text-align:center;margin-top:16px;font-size:14px;line-height:1.5}
+.back{display:block;text-align:center;color:#a78bfa;margin-top:20px;text-decoration:none}
 </style>
 </head>
-
 <body>
-<div class="container">
+<div class="card">
+<div class="logo">ExamLab.</div>
+<h2>Hisob yaratish</h2>
+<p class="sub">Platformaga xush kelibsiz!</p>
 
-  <div class="logo">ExamLab.</div>
-  <h1>Hisob yaratish</h1>
-  <p class="subtitle">ExamLab platformasiga xush kelibsiz!</p>
+<form id="registerForm">
+<label>Ism</label>
+<input id="firstName" required minlength="2" maxlength="50" placeholder="Ismingiz">
 
-  <form id="registerForm">
+<label>Familiya</label>
+<input id="lastName" required minlength="2" maxlength="50" placeholder="Familiyangiz">
 
-    <label for="firstName">Ism</label>
-    <input id="firstName" type="text" placeholder="Ismingiz"
-      minlength="2" maxlength="50" required>
+<label>Login</label>
+<input id="username" required minlength="3" maxlength="24" placeholder="Login">
 
-    <label for="lastName">Familiya</label>
-    <input id="lastName" type="text" placeholder="Familiyangiz"
-      minlength="2" maxlength="50" required>
+<label>Parol</label>
+<div class="password">
+<input id="password" type="password" required placeholder="Kamida 8 ta belgi">
+<button class="eye" type="button" onclick="toggle('password',this)">👁</button>
+</div>
 
-    <label for="username">Login</label>
-    <input id="username" type="text" placeholder="Masalan: ali_2009"
-      minlength="3" maxlength="24" pattern="[a-zA-Z0-9_.-]+"
-      autocomplete="username" required>
+<label>Parolni tasdiqlang</label>
+<div class="password">
+<input id="confirmPassword" type="password" required placeholder="Parolni qayta kiriting">
+<button class="eye" type="button" onclick="toggle('confirmPassword',this)">👁</button>
+</div>
 
-    <label for="password">Parol</label>
-    <div class="password-box">
-      <input id="password" type="password"
-        placeholder="Kamida 8 ta belgi" autocomplete="new-password" required>
-      <button class="eye-btn" type="button"
-        onclick="togglePassword('password',this)">👁</button>
-    </div>
+<button class="submit" id="submitBtn">Ro‘yxatdan o‘tish</button>
+</form>
 
-    <label for="confirmPassword">Parolni tasdiqlang</label>
-    <div class="password-box">
-      <input id="confirmPassword" type="password"
-        placeholder="Parolni qayta kiriting" autocomplete="new-password" required>
-      <button class="eye-btn" type="button"
-        onclick="togglePassword('confirmPassword',this)">👁</button>
-    </div>
-
-    <button class="submit-btn" id="submitBtn" type="submit">
-      Ro‘yxatdan o‘tish
-    </button>
-  </form>
-
-  <div id="message" role="status"></div>
-  <a href="index.html" class="back">← Bosh sahifaga qaytish</a>
+<div id="message"></div>
+<a class="back" href="index.html">← Bosh sahifaga qaytish</a>
 </div>
 
 <script>
-const FUNCTION_URL =
-"https://prubpncmiejiisyzitzz.supabase.co/functions/v1/register-user";
+const FUNCTION_URL="https://prubpncmiejiisyzitzz.supabase.co/functions/v1/register-user";
+const SUPABASE_KEY="sb_publishable_ok7_zJB7jkGSqgrI6oZWHw_irDmsKH0";
 
-const SUPABASE_KEY =
-"sb_publishable_ok7_zJB7jkGSqgrI6oZWHw_irDmsKH0";
-
-const form = document.getElementById("registerForm");
-const message = document.getElementById("message");
-const submitBtn = document.getElementById("submitBtn");
-
-function togglePassword(id, btn) {
-  const field = document.getElementById(id);
-  if (field.type === "password") {
-    field.type = "text";
-    btn.textContent = "🙈";
-  } else {
-    field.type = "password";
-    btn.textContent = "👁";
-  }
+function toggle(id,btn){
+ const el=document.getElementById(id);
+ el.type=el.type==="password"?"text":"password";
+ btn.textContent=el.type==="password"?"👁":"🙈";
 }
 
-form.addEventListener("submit", async function(event) {
-  event.preventDefault();
+document.getElementById("registerForm").addEventListener("submit",async function(e){
+ e.preventDefault();
 
-  const firstName = document.getElementById("firstName").value.trim();
-  const lastName = document.getElementById("lastName").value.trim();
-  const username = document.getElementById("username").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+ const firstName=document.getElementById("firstName").value.trim();
+ const lastName=document.getElementById("lastName").value.trim();
+ const username=document.getElementById("username").value.trim().toLowerCase();
+ const password=document.getElementById("password").value;
+ const confirmPassword=document.getElementById("confirmPassword").value;
+ const message=document.getElementById("message");
+ const btn=document.getElementById("submitBtn");
 
-  message.style.color = "#f87171";
+ message.style.color="#f87171";
 
-  if (password !== confirmPassword) {
-    message.textContent = "Parollar mos kelmaydi.";
-    return;
+ if(password!==confirmPassword){
+  message.textContent="Parollar mos kelmaydi.";
+  return;
+ }
+
+ if(password.length<8||!/[A-Z]/.test(password)||!/[a-z]/.test(password)||!/[0-9]/.test(password)||!/[^A-Za-z0-9]/.test(password)){
+  message.textContent="Parolda katta harf, kichik harf, raqam va maxsus belgi bo‘lishi kerak.";
+  return;
+ }
+
+ btn.disabled=true;
+ btn.textContent="Kuting...";
+ message.textContent="Akkaunt yaratilmoqda...";
+
+ try{
+  const response=await fetch(FUNCTION_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},
+   body:JSON.stringify({firstName,lastName,username,password})
+  });
+
+  const result=await response.json();
+
+  if(!response.ok||result.success!==true){
+   throw new Error(result.error||"Akkaunt yaratilmadi.");
   }
 
-  if (
-    password.length < 8 ||
-    !/[A-Z]/.test(password) ||
-    !/[a-z]/.test(password) ||
-    !/[0-9]/.test(password) ||
-    !/[^A-Za-z0-9]/.test(password)
-  ) {
-    message.textContent =
-      "Parolda katta harf, kichik harf, raqam va maxsus belgi bo‘lishi kerak.";
-    return;
-  }
+  localStorage.setItem("examlab_registered","true");
+  localStorage.setItem("examlab_firstName",firstName);
+  localStorage.setItem("examlab_lastName",lastName);
+  localStorage.setItem("examlab_username",username);
 
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Akkaunt yaratilmoqda...";
-  message.textContent = "Iltimos, kuting...";
+  message.style.color="#4ade80";
+  message.textContent="Akkaunt yaratildi! Kabinetga o'tilmoqda...";
 
-  try {
-    const response = await fetch(FUNCTION_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY
-      },
-      body: JSON.stringify({
-        firstName,
-        lastName,
-        username,
-        password
-      })
-    });
+  setTimeout(()=>{
+   window.location.replace("cabinet.html");
+  },1000);
 
-    const result = await response.json();
-
-    if (!response.ok || result.success !== true) {
-      throw new Error(result.error || "Akkaunt yaratilmadi.");
-    }
-
-    // Foydalanuvchi ma'lumotlarini saqlash
-    localStorage.setItem("examlab_registered", "true");
-    localStorage.setItem("examlab_firstName", firstName);
-    localStorage.setItem("examlab_lastName", lastName);
-    localStorage.setItem("examlab_username", username);
-
-    message.style.color = "#4ade80";
-    message.textContent =
-      "Akkaunt yaratildi! Shaxsiy kabinetga o'tilmoqda...";
-
-    form.reset();
-
-    setTimeout(function() {
-      window.location.href = "cabinet.html";
-    }, 1500);
-
-  } catch (error) {
-    message.style.color = "#f87171";
-    message.textContent = error.message || "Server bilan bog‘lanib bo‘lmadi.";
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Ro‘yxatdan o‘tish";
-  }
+ }catch(error){
+  message.style.color="#f87171";
+  message.textContent=error.message;
+  btn.disabled=false;
+  btn.textContent="Ro‘yxatdan o‘tish";
+ }
 });
 </script>
 </body>
