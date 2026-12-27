@@ -1,167 +1,301 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ro‘yxatdan o‘tish | ExamLab</title>
-  <link rel="stylesheet" href="style.css">
+  <title>ExamLab — Ro‘yxatdan o‘tish</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
-      padding: 20px;
+      align-items: center;
+      padding: 24px;
+      background: #080b12;
+      color: #fff;
+      font-family: Arial, sans-serif;
     }
-    .register-box {
+
+    .container {
       width: 100%;
-      max-width: 430px;
-      padding: 32px;
+      max-width: 440px;
+      padding: 36px;
       background: #111827;
-      border: 1px solid #293244;
-      border-radius: 18px;
+      border: 1px solid #263044;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px #0008;
     }
-    .register-box h1 {
+
+    .logo {
       text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #a78bfa;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 23px;
       margin-bottom: 8px;
     }
-    .register-box p {
-      text-align: center;
+
+    .subtitle {
       color: #9ca3af;
-      margin-bottom: 25px;
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 28px;
     }
-    .register-box input {
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    input {
       width: 100%;
-      padding: 14px;
-      margin: 8px 0 15px;
+      padding: 13px 14px;
       border-radius: 9px;
       border: 1px solid #374151;
       background: #080b12;
       color: white;
-      font-size: 15px;
       outline: none;
+      font-size: 15px;
     }
-    .register-box input:focus {
+
+    input:focus {
       border-color: #8b5cf6;
     }
-    .register-box label {
-      color: #e5e7eb;
-      font-size: 14px;
-    }
-    .register-box button {
+
+    button {
       width: 100%;
+      margin-top: 24px;
       padding: 14px;
-      margin-top: 12px;
-      border: 0;
-      border-radius: 9px;
       background: #8b5cf6;
+      border: none;
+      border-radius: 9px;
       color: white;
       font-size: 16px;
       font-weight: bold;
       cursor: pointer;
     }
-    .rules {
-      font-size: 12px;
-      color: #9ca3af;
-      line-height: 1.8;
-      margin-top: 5px;
+
+    button:hover {
+      background: #7c3aed;
     }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #message {
+      display: none;
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .success {
+      display: block !important;
+      background: #123b2b;
+      color: #86efac;
+    }
+
+    .error {
+      display: block !important;
+      background: #451b24;
+      color: #fca5a5;
+    }
+
     .back {
       display: block;
+      margin-top: 22px;
       text-align: center;
-      margin-top: 20px;
       color: #a78bfa;
       text-decoration: none;
+      font-size: 14px;
     }
-    #message {
-      margin-top: 15px;
-      font-size: 13px;
-      text-align: center;
+
+    .note {
+      color: #9ca3af;
+      font-size: 12px;
+      margin-top: 12px;
+      line-height: 1.5;
     }
   </style>
 </head>
+
 <body>
 
-  <div class="register-box">
-    <h1>ExamLab</h1>
-    <p>Yangi hisob yarating</p>
+  <main class="container">
+    <div class="logo">ExamLab</div>
+
+    <h1>Akkaunt yaratish</h1>
+    <p class="subtitle">Bilimingizni yangi bosqichga olib chiqing</p>
 
     <form id="registerForm">
-      <label>Ismingiz</label>
-      <input type="text" id="firstName" placeholder="Ismingiz" required>
 
-      <label>Familiyangiz</label>
-      <input type="text" id="lastName" placeholder="Familiyangiz" required>
+      <label for="firstName">Ismingiz</label>
+      <input id="firstName" type="text"
+        placeholder="Ismingiz" required minlength="2" maxlength="50">
 
-      <label>Login</label>
-      <input type="text" id="login" placeholder="Yangi login yarating"
-             minlength="3" required>
+      <label for="lastName">Familiyangiz</label>
+      <input id="lastName" type="text"
+        placeholder="Familiyangiz" required minlength="2" maxlength="50">
 
-      <label>Parol</label>
-      <input type="password" id="password"
-             placeholder="Parol yarating" required>
+      <label for="username">Login</label>
+      <input id="username" type="text"
+        placeholder="Masalan: ali_2009"
+        required minlength="3" maxlength="24"
+        autocomplete="username">
 
-      <label>Parolni takrorlang</label>
-      <input type="password" id="confirmPassword"
-             placeholder="Parolni qayta kiriting" required>
+      <label for="password">Parol</label>
+      <input id="password" type="password"
+        placeholder="Kamida 8 ta belgi"
+        required autocomplete="new-password">
 
-      <div class="rules">
-        Parol talablari:
-        <br>• Kamida 8 ta belgi
-        <br>• Katta va kichik harf
-        <br>• Kamida bitta raqam
-        <br>• Kamida bitta maxsus belgi (!@#$%)
-      </div>
+      <label for="confirmPassword">Parolni takrorlang</label>
+      <input id="confirmPassword" type="password"
+        placeholder="Parolni qayta kiriting"
+        required autocomplete="new-password">
 
-      <button type="submit">Hisob yaratish</button>
-      <div id="message"></div>
+      <button id="submitBtn" type="submit">
+        Ro‘yxatdan o‘tish
+      </button>
+
+      <p class="note">
+        Parol kamida 8 belgidan iborat bo‘lishi, katta va kichik
+        harf, raqam hamda maxsus belgini o‘z ichiga olishi kerak.
+      </p>
+
+      <div id="message" role="status"></div>
     </form>
 
     <a class="back" href="index.html">← Bosh sahifaga qaytish</a>
-  </div>
+  </main>
 
   <script>
+    const SUPABASE_URL =
+      "https://prubpncmiejiisyzitzz.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_ok7_zJB7jkGSqgrI6oZWHw_irDmsKH0";
+
+    const REGISTER_URL =
+      SUPABASE_URL + "/functions/v1/register-user";
+
     const form = document.getElementById("registerForm");
     const message = document.getElementById("message");
+    const submitBtn = document.getElementById("submitBtn");
 
-    form.addEventListener("submit", function(event) {
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = type;
+    }
+
+    form.addEventListener("submit", async function(event) {
       event.preventDefault();
 
-      const firstName = document.getElementById("firstName").value.trim();
-      const lastName = document.getElementById("lastName").value.trim();
-      const login = document.getElementById("login").value.trim();
-      const password = document.getElementById("password").value;
-      const confirmPassword = document.getElementById("confirmPassword").value;
+      const firstName =
+        document.getElementById("firstName").value.trim();
 
-      const validPassword =
-        password.length >= 8 &&
-        /[A-Z]/.test(password) &&
-        /[a-z]/.test(password) &&
-        /[0-9]/.test(password) &&
-        /[^A-Za-z0-9]/.test(password);
+      const lastName =
+        document.getElementById("lastName").value.trim();
 
-      if (!firstName || !lastName || login.length < 3) {
-        message.style.color = "#f87171";
-        message.textContent = "Barcha maydonlarni to‘g‘ri to‘ldiring.";
+      const username =
+        document.getElementById("username").value.trim().toLowerCase();
+
+      const password =
+        document.getElementById("password").value;
+
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+      if (!/^[a-z0-9_.-]{3,24}$/.test(username)) {
+        showMessage(
+          "Login 3–24 belgidan iborat bo‘lsin. Faqat lotin harflari, raqam, nuqta, _ va - ishlating.",
+          "error"
+        );
         return;
       }
 
-      if (!validPassword) {
-        message.style.color = "#f87171";
-        message.textContent = "Parol barcha xavfsizlik talablariga javob bermaydi.";
+      if (
+        password.length < 8 ||
+        !/[A-Z]/.test(password) ||
+        !/[a-z]/.test(password) ||
+        !/[0-9]/.test(password) ||
+        !/[^A-Za-z0-9]/.test(password)
+      ) {
+        showMessage(
+          "Parolda katta harf, kichik harf, raqam va maxsus belgi bo‘lishi kerak.",
+          "error"
+        );
         return;
       }
 
       if (password !== confirmPassword) {
-        message.style.color = "#f87171";
-        message.textContent = "Parollar bir xil emas.";
+        showMessage("Parollar bir xil emas!", "error");
         return;
       }
 
-      message.style.color = "#fbbf24";
-      message.textContent =
-        "Ro‘yxatdan o‘tish tizimining server qismi hali ulanmagan. Keyingi bosqichda ulaymiz.";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Akkaunt yaratilmoqda...";
+      message.className = "";
+      message.style.display = "none";
+
+      try {
+        const response = await fetch(REGISTER_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          },
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            username,
+            password
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Ro‘yxatdan o‘tishda xatolik yuz berdi."
+          );
+        }
+
+        showMessage(
+          "Tabriklaymiz! ExamLab akkauntingiz yaratildi. Login: " +
+          username,
+          "success"
+        );
+
+        form.reset();
+
+      } catch (error) {
+        showMessage(
+          error.message || "Server bilan bog‘lanib bo‘lmadi. Qayta urinib ko‘ring.",
+          "error"
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Ro‘yxatdan o‘tish";
+      }
     });
   </script>
 
