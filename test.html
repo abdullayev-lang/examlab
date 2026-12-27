@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExamLab — Kimyo testi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.test-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 8%;
+  border-bottom:1px solid #242d3b;
+}
+.test-container {
+  max-width:850px;
+  margin:45px auto;
+  padding:25px;
+}
+.test-info {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:#aab3c2;
+  margin-bottom:25px;
+}
+.timer {
+  color:#c4a8ff;
+  font-weight:700;
+}
+.progress {
+  height:7px;
+  background:#242d3b;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:30px;
+}
+.progress-fill {
+  height:100%;
+  width:0;
+  background:#8b5cf6;
+  transition:.3s;
+}
+.question-box {
+  background:#111722;
+  border:1px solid #242d3b;
+  padding:28px;
+  border-radius:16px;
+}
+.question-number {
+  color:#a78bfa;
+  margin-bottom:15px;
+}
+.question {
+  font-size:22px;
+  line-height:1.6;
+  margin-bottom:25px;
+}
+.option {
+  display:block;
+  width:100%;
+  padding:16px;
+  margin:12px 0;
+  background:#182130;
+  border:1px solid #303b4d;
+  border-radius:10px;
+  color:white;
+  text-align:left;
+  cursor:pointer;
+  font-size:15px;
+}
+.option.selected {
+  border-color:#8b5cf6;
+  background:#292044;
+}
+.option:disabled {
+  cursor:default;
+  opacity:1;
+}
+.controls {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:25px;
+}
+.controls button, .result button {
+  padding:13px 22px;
+  border:0;
+  border-radius:9px;
+  background:#8b5cf6;
+  color:white;
+  font-weight:700;
+  cursor:pointer;
+}
+.controls button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+.result {
+  text-align:center;
+  background:#111722;
+  border:1px solid #303b4d;
+  padding:35px 20px;
+  border-radius:16px;
+}
+.result h2 {
+  margin-bottom:15px;
+}
+.result-score {
+  font-size:48px;
+  color:#a78bfa;
+  margin:15px;
+}
+.review {
+  margin-top:25px;
+  text-align:left;
+}
+.review-item {
+  padding:15px;
+  border-bottom:1px solid #303b4d;
+  line-height:1.7;
+}
+.correct {color:#4ade80;}
+.wrong {color:#f87171;}
+.hidden {display:none;}
+@media(max-width:600px) {
+  .test-container {padding:16px; margin:25px auto;}
+  .question {font-size:18px;}
+  .test-header {padding:18px 5%;}
+}
+</style>
+</head>
+<body>
+
+<header class="test-header">
+  <div class="logo">Exam<span>Lab</span></div>
+  <a href="index.html" style="color:#a78bfa;text-decoration:none">
+    ← Bosh sahifa
+  </a>
+</header>
+
+<main class="test-container">
+  <div id="testArea">
+    <div class="test-info">
+      <span id="counter">Savol 1 / 10</span>
+      <span class="timer" id="timer">30:00</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <div class="question-box">
+      <div class="question-number" id="number">1-SAVOL</div>
+      <div class="question" id="question"></div>
+      <div id="options"></div>
+    </div>
+
+    <div class="controls">
+      <button id="previous" onclick="move(-1)">← Oldingi</button>
+      <button id="next" onclick="move(1)">Keyingi →</button>
+      <button id="finish" onclick="finishTest()" class="hidden">
+        Testni yakunlash
+      </button>
+    </div>
+  </div>
+
+  <div id="result" class="result hidden"></div>
+</main>
+
+<script>
+const questions = [
+  {
+    q:"2 mol kislorodning massasi qancha?",
+    a:["16 g","32 g","64 g","48 g"],
+    c:2
+  },
+  {
+    q:"Suvning kimyoviy formulasi qaysi?",
+    a:["H2O","H2O2","HO2","OH"],
+    c:0
+  },
+  {
+    q:"Atom yadrosida qaysi zarrachalar mavjud?",
+    a:["Elektron va proton","Proton va neytron","Elektron va neytron","Faqat elektron"],
+    c:1
+  },
+  {
+    q:"NaCl birikmasining nomi nima?",
+    a:["Natriy oksid","Natriy gidroksid","Natriy xlorid","Natriy sulfat"],
+    c:2
+  },
+  {
+    q:"Kislorodning nisbiy atom massasi qancha?",
+    a:["12","14","16","18"],
+    c:2
+  },
+  {
+    q:"H2SO4 moddasining nomi qaysi?",
+    a:["Xlorid kislota","Sulfat kislota","Nitrat kislota","Karbonat kislota"],
+    c:1
+  },
+  {
+    q:"Davriy jadvalda uglerodning tartib raqami nechchi?",
+    a:["4","6","8","12"],
+    c:1
+  },
+  {
+    q:"CO2 molekulasida nechta kislorod atomi mavjud?",
+    a:["1","2","3","4"],
+    c:1
+  },
+  {
+    q:"Qaysi modda oddiy modda hisoblanadi?",
+    a:["H2O","NaCl","O2","H2SO4"],
+    c:2
+  },
+  {
+    q:"Atomning musbat zaryadli zarrachasi qaysi?",
+    a:["Elektron","Neytron","Proton","Molekula"],
+    c:2
+  }
+];
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let remaining = 30 * 60;
+let ended = false;
+
+const $ = id => document.getElementById(id);
+
+function render() {
+  const q = questions[current];
+  $("counter").textContent =
+    `Savol ${current+1} / ${questions.length}`;
+  $("number").textContent = `${current+1}-SAVOL`;
+  $("question").textContent = q.q;
+  $("progress").style.width =
+    `${((current+1)/questions.length)*100}%`;
+
+  $("options").innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent =
+      `${String.fromCharCode(65+index)}) ${answer}`;
+
+    if (answers[current] === index) {
+      button.classList.add("selected");
+    }
+
+    button.onclick = () => {
+      if (ended) return;
+      answers[current] = index;
+      render();
+    };
+
+    $("options").appendChild(button);
+  });
+
+  $("previous").disabled = current === 0;
+  $("next").classList.toggle(
+    "hidden", current === questions.length-1
+  );
+  $("finish").classList.toggle(
+    "hidden", current !== questions.length-1
+  );
+}
+
+function move(direction) {
+  if (ended) return;
+  current += direction;
+  render();
+}
+
+function finishTest() {
+  if (ended) return;
+  ended = true;
+  clearInterval(clock);
+
+  const score = questions.reduce(
+    (sum, q, i) => sum + (answers[i] === q.c ? 1 : 0), 0
+  );
+
+  const percent = Math.round(score / questions.length * 100);
+
+  $("testArea").classList.add("hidden");
+  $("result").classList.remove("hidden");
+
+  $("result").innerHTML = `
+    <h2>Test yakunlandi!</h2>
+    <div class="result-score">${score}/${questions.length}</div>
+    <p>Natijangiz: <strong>${percent}%</strong></p>
+    <div class="review">
+      <h3>Javoblar tahlili</h3>
+      ${questions.map((q,i) => `
+        <div class="review-item">
+          <strong>${i+1}. ${q.q}</strong><br>
+          Sizning javobingiz:
+          <span class="${answers[i]===q.c?'correct':'wrong'}">
+            ${answers[i]===null?'Javob berilmagan':q.a[answers[i]]}
+          </span><br>
+          To‘g‘ri javob:
+          <span class="correct">${q.a[q.c]}</span>
+        </div>
+      `).join("")}
+    </div>
+    <br>
+    <button onclick="location.reload()">Qayta ishlash</button>
+  `;
+}
+
+function updateTimer() {
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+
+  $("timer").textContent =
+    `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+  if (remaining <= 0) {
+    finishTest();
+    return;
+  }
+
+  remaining--;
+}
+
+render();
+updateTimer();
+const clock = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
