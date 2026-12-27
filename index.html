@@ -3,64 +3,214 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ExamLab — barcha fanlar bo‘yicha imtihonlarga tayyorlov platformasi.">
   <title>ExamLab — Bilim sari yangi bosqich</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .language-switch {
+      display: flex;
+      gap: 7px;
+    }
+    .language-switch button {
+      background: #182130;
+      color: #929bad;
+      border: 1px solid #242d3b;
+      border-radius: 7px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .language-switch button.active {
+      background: #8b5cf6;
+      color: white;
+    }
+    @media(max-width:600px) {
+      header {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <header>
-    <div class="logo">Exam<span>Lab</span></div>
-    <nav>
-      <a href="#home">Bosh sahifa</a>
-      <a href="#subjects">Fanlar</a>
-      <a href="#about">Biz haqimizda</a>
-    </nav>
-  </header>
+<header>
+  <div class="logo">Exam<span>Lab</span></div>
 
-  <section class="hero" id="home">
-    <div class="tag">YANGI AVLOD TA'LIM PLATFORMASI</div>
-    <h1>Bilimingizni <span>yangi bosqichga</span> olib chiqing.</h1>
-    <p>
-      Barcha fanlar bo‘yicha testlar, sinov imtihonlari
-      va bilim darajangizni tekshirish uchun yagona platforma.
-    </p>
-    <a href="#subjects" class="main-btn">Boshlash →</a>
-  </section>
+  <nav>
+    <a href="#home" data-i18n="home">Bosh sahifa</a>
+    <a href="#subjects" data-i18n="subjects">Fanlar</a>
+    <a href="#about" data-i18n="about">Biz haqimizda</a>
+  </nav>
 
-  <section class="subjects" id="subjects">
-    <h2 class="section-title">Fanlarni tanlang</h2>
-    <p class="section-desc">O‘zingizga kerakli yo‘nalishda tayyorgarlikni boshlang.</p>
+  <div class="language-switch">
+    <button class="active" data-lang="uz">UZ</button>
+    <button data-lang="ru">RU</button>
+    <button data-lang="en">EN</button>
+  </div>
+</header>
 
-    <div class="cards">
-      <div class="card">
-        <div class="icon">⚗️</div>
-        <h3>Kimyo</h3>
-        <p>Milliy sertifikat va mavzulashtirilgan testlar.</p>
-      </div>
+<section class="hero" id="home">
+  <div class="tag" data-i18n="tag">YANGI AVLOD TA'LIM PLATFORMASI</div>
 
-      <div class="card">
-        <div class="icon">🧬</div>
-        <h3>Biologiya</h3>
-        <p>Bilimingizni sinab ko‘ring va rivojlantiring.</p>
-      </div>
+  <h1 data-i18n="heading">
+    Bilimingizni <span>yangi bosqichga</span> olib chiqing.
+  </h1>
 
-      <div class="card">
-        <div class="icon">📐</div>
-        <h3>Matematika</h3>
-        <p>Turli darajadagi mashqlar va sinovlar.</p>
-      </div>
+  <p data-i18n="description">
+    Barcha fanlar bo‘yicha testlar, sinov imtihonlari
+    va bilim darajangizni tekshirish uchun yagona platforma.
+  </p>
 
-      <div class="card">
-        <div class="icon">🌍</div>
-        <h3>Ingliz tili</h3>
-        <p>Til bilimlaringizni mustahkamlang.</p>
-      </div>
+  <a href="#subjects" class="main-btn" data-i18n="start">
+    Boshlash →
+  </a>
+</section>
+
+<section class="subjects" id="subjects">
+  <h2 class="section-title" data-i18n="choose">
+    Fanlarni tanlang
+  </h2>
+
+  <p class="section-desc" data-i18n="chooseDesc">
+    O‘zingizga kerakli yo‘nalishda tayyorgarlikni boshlang.
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">⚗️</div>
+      <h3 data-i18n="chemistry">Kimyo</h3>
+      <p data-i18n="chemistryDesc">
+        Milliy sertifikat va mavzulashtirilgan testlar.
+      </p>
     </div>
-  </section>
 
-  <footer id="about">
-    © 2026 ExamLab. Barcha huquqlar himoyalangan.
-  </footer>
+    <div class="card">
+      <div class="icon">🧬</div>
+      <h3 data-i18n="biology">Biologiya</h3>
+      <p data-i18n="biologyDesc">
+        Bilimingizni sinab ko‘ring va rivojlantiring.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📐</div>
+      <h3 data-i18n="math">Matematika</h3>
+      <p data-i18n="mathDesc">
+        Turli darajadagi mashqlar va sinovlar.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌍</div>
+      <h3 data-i18n="english">Ingliz tili</h3>
+      <p data-i18n="englishDesc">
+        Til bilimlaringizni mustahkamlang.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer id="about" data-i18n="footer">
+  © 2026 ExamLab. Barcha huquqlar himoyalangan.
+</footer>
+
+<script>
+const translations = {
+  uz: {
+    home: "Bosh sahifa",
+    subjects: "Fanlar",
+    about: "Biz haqimizda",
+    tag: "YANGI AVLOD TA'LIM PLATFORMASI",
+    heading: 'Bilimingizni <span>yangi bosqichga</span> olib chiqing.',
+    description: "Barcha fanlar bo‘yicha testlar, sinov imtihonlari va bilim darajangizni tekshirish uchun yagona platforma.",
+    start: "Boshlash →",
+    choose: "Fanlarni tanlang",
+    chooseDesc: "O‘zingizga kerakli yo‘nalishda tayyorgarlikni boshlang.",
+    chemistry: "Kimyo",
+    chemistryDesc: "Milliy sertifikat va mavzulashtirilgan testlar.",
+    biology: "Biologiya",
+    biologyDesc: "Bilimingizni sinab ko‘ring va rivojlantiring.",
+    math: "Matematika",
+    mathDesc: "Turli darajadagi mashqlar va sinovlar.",
+    english: "Ingliz tili",
+    englishDesc: "Til bilimlaringizni mustahkamlang.",
+    footer: "© 2026 ExamLab. Barcha huquqlar himoyalangan."
+  },
+
+  ru: {
+    home: "Главная",
+    subjects: "Предметы",
+    about: "О нас",
+    tag: "ОБРАЗОВАТЕЛЬНАЯ ПЛАТФОРМА НОВОГО ПОКОЛЕНИЯ",
+    heading: 'Выведите свои знания <span>на новый уровень</span>.',
+    description: "Единая платформа для тестов, пробных экзаменов и проверки знаний по всем предметам.",
+    start: "Начать →",
+    choose: "Выберите предмет",
+    chooseDesc: "Начните подготовку по нужному вам направлению.",
+    chemistry: "Химия",
+    chemistryDesc: "Национальный сертификат и тематические тесты.",
+    biology: "Биология",
+    biologyDesc: "Проверяйте и развивайте свои знания.",
+    math: "Математика",
+    mathDesc: "Задания и тесты разных уровней.",
+    english: "Английский язык",
+    englishDesc: "Улучшайте свои языковые знания.",
+    footer: "© 2026 ExamLab. Все права защищены."
+  },
+
+  en: {
+    home: "Home",
+    subjects: "Subjects",
+    about: "About us",
+    tag: "NEXT-GENERATION EDUCATION PLATFORM",
+    heading: 'Take your knowledge <span>to the next level</span>.',
+    description: "One platform for tests, mock exams and checking your knowledge across all subjects.",
+    start: "Get started →",
+    choose: "Choose a subject",
+    chooseDesc: "Start preparing in your preferred subject.",
+    chemistry: "Chemistry",
+    chemistryDesc: "National certificate and topic-based tests.",
+    biology: "Biology",
+    biologyDesc: "Test and improve your knowledge.",
+    math: "Mathematics",
+    mathDesc: "Exercises and tests at different levels.",
+    english: "English",
+    englishDesc: "Strengthen your language skills.",
+    footer: "© 2026 ExamLab. All rights reserved."
+  }
+};
+
+function changeLanguage(lang) {
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    element.innerHTML = translations[lang][key];
+  });
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.lang === lang
+    );
+  });
+}
+
+document.querySelectorAll("[data-lang]").forEach(button => {
+  button.addEventListener("click", () => {
+    changeLanguage(button.dataset.lang);
+  });
+});
+</script>
 
 </body>
 </html>
+
